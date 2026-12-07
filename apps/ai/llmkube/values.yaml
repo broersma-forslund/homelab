@@ -73,7 +73,7 @@ llamacpp:
   intel:
     image:
       repository: ghcr.io/ggml-org/llama.cpp
-      tag: server-intel@sha256:a3a13d0956ba215b34e153919a3dfad4f9efc34ff20ec7535b0c436e1f88fb73
+      tag: server-intel@sha256:c8e5600fa19c80832f2179df838f64c2ebeae7886371df6a92105505abbd9cd4
 
 agentrouter:
   tls:
