@@ -4,7 +4,7 @@ version: 0.0.0
 
 dependencies:
   - name: gateway-helm
-    version: 1.10.0
+    version: 1.10.1
     repository: oci://docker.io/envoyproxy
   - name: ai-gateway-crds-helm
     version: 1.3.0
