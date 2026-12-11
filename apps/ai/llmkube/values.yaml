@@ -69,7 +69,7 @@ llamacpp:
   cuda:
     image:
       repository: ghcr.io/ggml-org/llama.cpp
-      tag: server-cuda13@sha256:9f64fc941b0ab89ce3e9a81c18b6ebcf868e08bc476f9a33561ec2dffe00dc0f
+      tag: server-cuda13@sha256:bb35e42ee004c2a292877b6a514b0dc682d0b8f49f0142438ab08c2300ba6d84
   intel:
     image:
       repository: ghcr.io/ggml-org/llama.cpp
