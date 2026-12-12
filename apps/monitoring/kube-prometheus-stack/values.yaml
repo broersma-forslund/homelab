@@ -7,7 +7,7 @@ etcdExporter:
   kubectl:
     image:
       repository: alpine/kubectl
-      tag: 1.37.3
+      tag: 1.37.4
   talosctl:
     image:
       repository: ghcr.io/siderolabs/talosctl
