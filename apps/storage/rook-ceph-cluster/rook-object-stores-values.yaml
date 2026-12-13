@@ -49,7 +49,9 @@ rook-ceph-cluster:
   - name: ceph-objectstore-hdd
     spec:
       metadataPool:
-        enableCrushUpdates: true
+        # Rook also applies inline metadataPool CRUSH settings to the shared .rgw.root pool.
+        # Keep this HDD spec from changing the NVMe placement set by builtin-rgw-root.
+        enableCrushUpdates: false
         enableRBDStats: true
         failureDomain: osd
         deviceClass: hdd

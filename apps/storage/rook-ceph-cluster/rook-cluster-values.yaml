@@ -123,6 +123,18 @@ rook-ceph-cluster:
           labelSelector:
             matchLabels:
               app: rook-ceph-mgr
+      osd:
+        tolerations:
+        - key: node-role.kubernetes.io/gpu
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      prepareosd:
+        tolerations:
+        - key: node-role.kubernetes.io/gpu
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
     healthCheck:
       daemonHealth:
         mon:

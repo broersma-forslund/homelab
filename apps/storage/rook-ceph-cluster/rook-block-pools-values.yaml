@@ -9,7 +9,18 @@ rook-ceph-cluster:
       failureDomain: zone
       deviceClass: nvme
       replicated:
-        size: 2
+        size: 3
+    storageClass:
+      enabled: false
+  - name: builtin-rgw-root
+    spec:
+      name: .rgw.root
+      enableCrushUpdates: true
+      failureDomain: zone
+      deviceClass: nvme
+      replicated:
+        size: 3
+      application: rgw
     storageClass:
       enabled: false
   - name: ceph-blockpool
