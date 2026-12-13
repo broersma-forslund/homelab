@@ -44,7 +44,7 @@ function New-NodeConfig ($NodeName, $NodeType) {
     Write-Host "⚙️ Generating $NodeName machineconfig for $nodeIp"
 
     $kubernetesVersion = $Dev ? "1.37.0" : (kubectl version -o yaml | ConvertFrom-Yaml).serverVersion.gitVersion.Replace("v", "")
-    $talosVersion = $Dev ? "v1.14.0" : (talosctl version -n $nodeIp | ConvertFrom-Yaml).Server.Tag
+    $talosVersion = $Dev ? "v1.14.0" : (talosctl get version -n $nodeIp  -o yaml | ConvertFrom-Yaml).Spec.Version
 
     $endpoint = "https://k8s.mobrockers.com:6443"
     $outputPath = $Dev ? "$RepoPath/talos/rendered/dev/$NodeName.yaml" : "$RepoPath/talos/rendered/$NodeName.yaml"
