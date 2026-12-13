@@ -6,12 +6,14 @@ rook-ceph-cluster:
         enableCrushUpdates: true
         enableRBDStats: true
         failureDomain: zone
+        deviceClass: nvme
         replicated:
           size: 2
       dataPool:
         enableCrushUpdates: true
         enableRBDStats: true
         failureDomain: zone
+        deviceClass: nvme
         replicated:
           size: 2
       allowUsersInNamespaces: ['*']
@@ -42,5 +44,44 @@ rook-ceph-cluster:
     storageClass:
       enabled: true
       name: ceph-bucket
+      reclaimPolicy: Delete
+      volumeBindingMode: WaitForFirstConsumer
+  - name: ceph-objectstore-hdd
+    spec:
+      metadataPool:
+        enableCrushUpdates: true
+        enableRBDStats: true
+        failureDomain: osd
+        deviceClass: hdd
+        replicated:
+          size: 2
+      dataPool:
+        enableCrushUpdates: true
+        enableRBDStats: true
+        failureDomain: osd
+        deviceClass: hdd
+        replicated:
+          size: 2
+      allowUsersInNamespaces: ['*']
+      gateway:
+        port: 80
+        resources:
+          requests:
+            cpu: 10m
+            memory: 200Mi
+          limits:
+            memory: 6Gi
+        instances: 2
+        priorityClassName: system-cluster-critical
+        opsLogSidecar:
+          resources:
+            requests:
+              cpu: 10m
+              memory: 10Mi
+            limits:
+              memory: 100Mi
+    storageClass:
+      enabled: true
+      name: ceph-bucket-hdd
       reclaimPolicy: Delete
       volumeBindingMode: WaitForFirstConsumer
