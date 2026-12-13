@@ -7,6 +7,10 @@ certificates:
     dnsNames:
       - 's3.mobrockers.com'
       - '*.s3.mobrockers.com'
+  - name: wildcard-s3backup-mobrockers-com
+    dnsNames:
+      - 's3backup.mobrockers.com'
+      - '*.s3backup.mobrockers.com'
 
 privateGateway:
   enabled: true

@@ -20,3 +20,5 @@ apps:
       deploy: true
     cloudnative-postgres:
       deploy: true
+    garage:
+      deploy: true

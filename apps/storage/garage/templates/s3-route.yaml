@@ -1,0 +1,17 @@
+{{- $domain := trimPrefix "." .Values.garage.garage.s3.api.rootDomain }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: garage-s3
+spec:
+  parentRefs:
+    {{- toYaml .Values.s3Route.parentRefs | nindent 4 }}
+  hostnames:
+    - {{ $domain | quote }}
+    - {{ printf "*.%s" $domain | quote }}
+  rules:
+    - backendRefs:
+        - name: garage
+          port: 3900
+      timeouts:
+        request: {{ .Values.s3Route.timeout | quote }}

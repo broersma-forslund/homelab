@@ -1,0 +1,98 @@
+garage:
+  fullnameOverride: garage
+  garage:
+    singleNode: true
+    replicationFactor: "1"
+    dbEngine: sqlite
+    existingRpcSecret: garage-rpc-secret
+    metadataAutoSnapshotInterval: 6h
+    # Single-node mode does not need GarageNode discovery RBAC.
+    noClusterRole: null
+    s3:
+      api:
+        region: garage
+        rootDomain: .s3backup.mobrockers.com
+
+  deployment:
+    replicaCount: 1
+
+  persistence:
+    meta:
+      size: 5Gi
+      storageClass: ceph-block
+    data:
+      size: 1.8Ti
+      storageClass: garage-local
+
+  nodeSelector:
+    kubernetes.io/hostname: njord-gpu1
+
+  environment:
+    - name: GARAGE_ADMIN_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: garage-admin-token
+          key: token
+
+  service:
+    admin:
+      enabled: true
+
+  podSecurityContext:
+    seccompProfile:
+      type: RuntimeDefault
+
+  securityContext:
+    allowPrivilegeEscalation: false
+
+  readinessProbe:
+    httpGet:
+      path: /health
+      port: admin
+    initialDelaySeconds: 5
+    periodSeconds: 10
+
+  livenessProbe:
+    httpGet:
+      path: /health
+      port: admin
+    initialDelaySeconds: 15
+    periodSeconds: 30
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+
+  monitoring:
+    metrics:
+      enabled: true
+      serviceMonitor:
+        enabled: true
+
+secretInit:
+  image:
+    repository: alpine/kubectl
+    tag: 1.37.4
+
+storage:
+  data:
+    mountPath: /var/mnt/garage-data
+
+s3Route:
+  timeout: 15m
+  parentRefs:
+    - name: public
+      namespace: envoy-gateway
+      sectionName: web-https
+    - name: private
+      namespace: envoy-gateway
+      sectionName: web-https
+
+webAdmin:
+  hostname: garage.mobrockers.com
+  oidc:
+    issuer: https://authentik.mobrockers.com/application/o/garage/
+    clientID: ""

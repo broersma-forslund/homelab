@@ -1,0 +1,17 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: garage-admin
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: garage-admin
+  oidc:
+    provider:
+      issuer: {{ .Values.webAdmin.oidc.issuer | quote }}
+    clientID: {{ required "webAdmin.oidc.clientID must be set to your Authentik client ID before deployment" .Values.webAdmin.oidc.clientID | quote }}
+    clientSecret:
+      name: garage-oidc-secret
+    redirectURL: {{ printf "https://%s/oauth2/callback" .Values.webAdmin.hostname | quote }}
+    logoutPath: /oauth2/logout

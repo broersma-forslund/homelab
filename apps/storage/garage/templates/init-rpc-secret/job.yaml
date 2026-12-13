@@ -1,0 +1,48 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: garage-init-rpc-secret
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: garage-init-rpc-secret
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: rpc-secret-init
+          image: "{{ .Values.secretInit.image.repository }}:{{ .Values.secretInit.image.tag }}"
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              set -eu
+              secret_name=garage-rpc-secret
+              namespace="${POD_NAMESPACE}"
+              existing="$(kubectl get secret "${secret_name}" -n "${namespace}" --ignore-not-found -o name)"
+              if [ -n "${existing}" ]; then
+                exit 0
+              fi
+              rpc_secret="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+              kubectl create secret generic "${secret_name}" -n "${namespace}" --from-literal=rpcSecret="${rpc_secret}"
+          env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
