@@ -43,13 +43,13 @@ addresses:
 routes:
   - gateway: fdf9:dc00:d0eb:66::1
 ---
-# apiVersion: v1alpha1
-# kind: LinkConfig
-# name: enp0s20f0u4
-# up: true
-# addresses:
-#   - address: 10.0.104.27/24
-# mtu: 9000
+apiVersion: v1alpha1
+kind: LinkConfig
+name: enp0s20f0u3u2
+up: true
+addresses:
+  - address: 10.0.104.196/24
+mtu: 9000
 ---
 apiVersion: v1alpha1
 kind: UserVolumeConfig
