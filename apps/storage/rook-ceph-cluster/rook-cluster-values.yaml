@@ -123,6 +123,18 @@ rook-ceph-cluster:
           labelSelector:
             matchLabels:
               app: rook-ceph-mgr
+      osd:
+        tolerations:
+        - key: node-role.kubernetes.io/gpu
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      prepareosd:
+        tolerations:
+        - key: node-role.kubernetes.io/gpu
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
     healthCheck:
       daemonHealth:
         mon:
@@ -142,6 +154,8 @@ rook-ceph-cluster:
         enabled: true
       - name: rook
         enabled: false
+      - name: nfs
+        enabled: false
 
     storage:
       useAllNodes: false
@@ -153,21 +167,41 @@ rook-ceph-cluster:
       - name: njord-1-cp1
         devices:
         - name: /dev/disk/by-id/nvme-Lexar_SSD_NM790_2TB_QJF305R002804P2202
+          config:
+            deviceClass: nvme
       - name: njord-1-app1
         devices:
         - name: /dev/disk/by-id/nvme-Lexar_SSD_NM790_2TB_QJF305R003814P2202
+          config:
+            deviceClass: nvme
       - name: njord-2-cp1
         devices:
         - name: /dev/disk/by-id/nvme-Lexar_SSD_NM710_2TB_PMT466R005385P2703
+          config:
+            deviceClass: nvme
       - name: njord-2-app1
         devices:
         - name: /dev/disk/by-id/nvme-Lexar_SSD_NM710_2TB_PM40364102031P2703
+          config:
+            deviceClass: nvme
       - name: njord-3-cp1
         devices:
         - name: /dev/disk/by-id/nvme-Lexar_SSD_NM710_2TB_PM40364101942P2703
+          config:
+            deviceClass: nvme
       - name: njord-3-app1
         devices:
         - name: /dev/disk/by-id/nvme-Lexar_SSD_NM710_2TB_PMT466R009894P2703
+          config:
+            deviceClass: nvme
+      - name: njord-gpu1
+        devices:
+        - name: /dev/disk/by-id/ata-ST20000NM007D-3DJ103_ZVT6HLMR
+          config:
+            deviceClass: hdd
+        - name: /dev/disk/by-id/ata-ST20000NM007D-3DJ103_ZVT6YKCK
+          config:
+            deviceClass: hdd
 
     resources:
       mgr:

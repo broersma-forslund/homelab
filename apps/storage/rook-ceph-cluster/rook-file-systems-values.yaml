@@ -6,6 +6,7 @@ rook-ceph-cluster:
         enableCrushUpdates: true
         enableRBDStats: true
         failureDomain: zone
+        deviceClass: nvme
         replicated:
           size: 2
       dataPools:
@@ -13,6 +14,7 @@ rook-ceph-cluster:
         enableCrushUpdates: true
         enableRBDStats: true
         failureDomain: zone
+        deviceClass: nvme
         replicated:
           size: 2
       metadataServer:
@@ -29,6 +31,48 @@ rook-ceph-cluster:
       enabled: true
       isDefault: false
       name: ceph-filesystem
+      pool: data0
+      reclaimPolicy: Delete
+      allowVolumeExpansion: true
+      volumeBindingMode: WaitForFirstConsumer
+      parameters:
+        csi.storage.k8s.io/provisioner-secret-name: rook-csi-cephfs-provisioner
+        csi.storage.k8s.io/provisioner-secret-namespace: "{{ .Release.Namespace }}"
+        csi.storage.k8s.io/controller-expand-secret-name: rook-csi-cephfs-provisioner
+        csi.storage.k8s.io/controller-expand-secret-namespace: "{{ .Release.Namespace }}"
+        csi.storage.k8s.io/node-stage-secret-name: rook-csi-cephfs-node
+        csi.storage.k8s.io/node-stage-secret-namespace: "{{ .Release.Namespace }}"
+  - name: ceph-filesystem-hdd
+    spec:
+      metadataPool:
+        enableCrushUpdates: true
+        enableRBDStats: true
+        failureDomain: osd
+        deviceClass: hdd
+        replicated:
+          size: 2
+      dataPools:
+      - name: data0
+        enableCrushUpdates: true
+        enableRBDStats: true
+        failureDomain: osd
+        deviceClass: hdd
+        replicated:
+          size: 2
+      metadataServer:
+        activeCount: 1
+        activeStandby: true
+        resources:
+          requests:
+            cpu: 10m
+            memory: 1Gi
+          limits:
+            memory: 3Gi
+        priorityClassName: system-cluster-critical
+    storageClass:
+      enabled: true
+      isDefault: false
+      name: ceph-filesystem-hdd
       pool: data0
       reclaimPolicy: Delete
       allowVolumeExpansion: true
