@@ -9,3 +9,7 @@ dependencies:
   - name: extended-ceph-exporter
     version: 1.0.1
     repository: oci://ghcr.io/florisfeddema/charts
+  - name: extended-ceph-exporter
+    alias: extended-ceph-exporter-hdd
+    version: 1.0.1
+    repository: oci://ghcr.io/florisfeddema/charts

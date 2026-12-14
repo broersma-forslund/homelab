@@ -61,9 +61,7 @@ authentik:
 database:
   backups:
     enabled: true
-    destination: https://meijhorstbackups.blob.core.windows.net/cnpg
+    destination: s3://authentik-cnpg-backups/
     retention: 8d
     schedule: '0 0 0 * * *'
-    secretName: azure-blob-credentials
-    azure:
-      connectionStringKeyName: CONNECTION_STRING
+    secretName: authentik-cnpg-backup-bucket

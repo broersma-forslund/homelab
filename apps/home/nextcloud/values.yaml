@@ -110,3 +110,8 @@ nextcloud:
 
   startupProbe:
     enabled: true
+
+database:
+  backups:
+    retention: 8d
+    schedule: '0 0 0 * * *'
