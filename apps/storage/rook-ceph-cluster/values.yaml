@@ -33,3 +33,30 @@ extended-ceph-exporter:
       store: ceph-objectstore
       displayName: extended-ceph-exporter
       secretName: extended-ceph-exporter-secret
+
+extended-ceph-exporter-hdd:
+  fullnameOverride: rook-extended-ceph-exporter-hdd
+  replicaCount: 2
+
+  rgw:
+    adminEndpoint: http://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:80
+    credentials:
+      existingSecret:
+        name: rook-ceph-object-user-ceph-objectstore-hdd-extended-ceph-exporter-hdd
+        accessKeyKey: AccessKey
+        secretKeyKey: SecretKey
+
+  serviceMonitor:
+    enabled: true
+
+  grafanaDashboard:
+    enabled: false
+
+  rook:
+    clusterNamespace: rook-ceph
+    objectStoreUser:
+      enabled: true
+      name: extended-ceph-exporter-hdd
+      store: ceph-objectstore-hdd
+      displayName: extended-ceph-exporter-hdd
+      secretName: extended-ceph-exporter-hdd-secret

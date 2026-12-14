@@ -6,7 +6,11 @@ spec:
   retentionPolicy: {{ .Values.database.backups.retention }}
   configuration:
     destinationPath: {{ .Values.database.backups.destination }}
-    azureCredentials:
-      connectionString:
+    endpointURL: http://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:80
+    s3Credentials:
+      accessKeyId:
         name: {{ .Values.database.backups.secretName }}
-        key: {{ .Values.database.backups.azure.connectionStringKeyName }}
+        key: AWS_ACCESS_KEY_ID
+      secretAccessKey:
+        name: {{ .Values.database.backups.secretName }}
+        key: AWS_SECRET_ACCESS_KEY

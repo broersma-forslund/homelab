@@ -12,13 +12,15 @@ immich:
     size: 32Gi
     backups:
       enabled: true
-      destination: https://meijhorstbackups.blob.core.windows.net/cnpg
+      destination: s3://immich-cnpg-backups/
       retention: 8d
       schedule: '0 0 0 * * *'
-      secretName: azure-blob-credentials
-      provider: azure
-      azure:
-        connectionStringKeyName: CONNECTION_STRING
+      secretName: immich-cnpg-backup-bucket
+      provider: s3
+      s3:
+        endpoint: http://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:80
+        accessKeyName: AWS_ACCESS_KEY_ID
+        secretKeyName: AWS_SECRET_ACCESS_KEY
 
   route:
     enabled: true

@@ -1,7 +1,7 @@
 apiVersion: objectbucket.io/v1alpha1
 kind: ObjectBucketClaim
 metadata:
-  name: immich-db-backup-bucket
+  name: immich-cnpg-backup-bucket
 spec:
-  bucketName : immich-db-backups
-  storageClassName: ceph-bucket
+  bucketName: immich-cnpg-backups
+  storageClassName: ceph-bucket-hdd
