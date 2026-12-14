@@ -2,9 +2,12 @@ velero:
   revisionHistoryLimit: 0
   resources: { }
 
+  credentials:
+    useSecret: false
+
   initContainers:
-   - name: velero-plugin-for-microsoft-azure
-     image: velero/velero-plugin-for-microsoft-azure:v1.15.0
+   - name: velero-plugin-for-aws
+     image: velero/velero-plugin-for-aws:v1.14.4
      imagePullPolicy: IfNotPresent
      volumeMounts:
       - mountPath: /target
@@ -14,29 +17,28 @@ velero:
     defaultSnapshotMoveData: true
     backupStorageLocation:
     - name: default
-      provider: azure
-      bucket: velero
+      provider: velero.io/aws
+      bucket: velero-backups
       default: true
-      credential:
-        name: azure-credentials
-        key: credentials
       config:
-        useAAD: 'true'
-        subscriptionId: e71a7bce-3743-48a9-a257-87b8d7180790
-        resourceGroup: meijhorst
-        storageAccount: meijhorstbackups
+        region: us-east-1
+        s3Url: http://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:80
+        s3ForcePathStyle: "true"
+        checksumAlgorithm: ""
 
-    volumeSnapshotLocation:
-    - name: default
-      provider: azure
-      credential:
-        name: azure-credentials
-        key: credentials
-      config:
-        useAAD: 'true'
-        subscriptionId: e71a7bce-3743-48a9-a257-87b8d7180790
-        resourceGroup: meijhorst
-        storageAccount: meijhorstbackups
+    volumeSnapshotLocation: []
+
+    extraEnvVars:
+    - name: AWS_ACCESS_KEY_ID
+      valueFrom:
+        secretKeyRef:
+          name: velero-backups
+          key: AWS_ACCESS_KEY_ID
+    - name: AWS_SECRET_ACCESS_KEY
+      valueFrom:
+        secretKeyRef:
+          name: velero-backups
+          key: AWS_SECRET_ACCESS_KEY
 
     features: EnableCSI
 
