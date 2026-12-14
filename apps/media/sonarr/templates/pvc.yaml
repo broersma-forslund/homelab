@@ -23,7 +23,7 @@ spec:
   accessModes:
   - ReadWriteMany
   capacity:
-    storage: 2Ti
+    storage: 3Ti
   csi:
     driver: rook-ceph.cephfs.csi.ceph.com
     volumeHandle: 0001-0009-rook-ceph-0000000000000001-734b5df5-5692-45b5-bdb3-07963cdf7d88-sonarr
@@ -53,4 +53,4 @@ spec:
     - ReadWriteMany
   resources:
     requests:
-      storage: 2Ti
+      storage: 3Ti
