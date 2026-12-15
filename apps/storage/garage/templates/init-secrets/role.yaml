@@ -1,19 +1,15 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: garage-init-rpc-secret
+  name: garage-init-secrets
 rules:
-  - apiGroups:
-      - ""
-    resources:
-      - secrets
-    verbs:
-      - create
   - apiGroups:
       - ""
     resources:
       - secrets
     resourceNames:
       - garage-rpc-secret
+      - garage-admin-token
     verbs:
       - get
+      - patch

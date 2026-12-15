@@ -12,6 +12,6 @@ spec:
       issuer: {{ .Values.webAdmin.oidc.issuer | quote }}
     clientID: {{ required "webAdmin.oidc.clientID must be set to your Authentik client ID before deployment" .Values.webAdmin.oidc.clientID | quote }}
     clientSecret:
-      name: garage-oidc-secret
+      name: admin-route-oidc-secret
     redirectURL: https://garage.mobrockers.com/oauth2/callback
     logoutPath: /oauth2/logout
