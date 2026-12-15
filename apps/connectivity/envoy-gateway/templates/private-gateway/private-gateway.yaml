@@ -13,6 +13,12 @@ spec:
       group: gateway.envoyproxy.io
       kind: EnvoyProxy
       name: private-gateway-infra
+  allowedListeners:
+    namespaces:
+      from: Selector
+      selector:
+        matchLabels:
+          gateway-access: shared
   listeners:
    - name: web-https
      protocol: HTTPS
@@ -29,4 +35,7 @@ spec:
        - group: ''
          kind: Secret
          name: wildcard-s3-mobrockers-com
+       - group: ''
+         kind: Secret
+         name: wildcard-s3backup-mobrockers-com
 {{- end }}

@@ -1,0 +1,19 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: garage-admin-ui-private
+spec:
+  parentRef:
+    name: private
+    namespace: envoy-gateway
+    group: gateway.networking.k8s.io
+    kind: Gateway
+  listeners:
+    - name: admin-https
+      hostname: garage.mobrockers.com
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: garage-admin-tls

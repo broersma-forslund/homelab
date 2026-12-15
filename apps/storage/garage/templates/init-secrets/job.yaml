@@ -1,0 +1,58 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: garage-init-secrets
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: garage-init-secrets
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: secrets-init
+          image: "{{ .Values.secretInit.image.repository }}:{{ .Values.secretInit.image.tag }}"
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              set -eu
+              namespace="${POD_NAMESPACE}"
+
+              rpc_secret="$(kubectl get secret garage-rpc-secret -n "${namespace}" -o jsonpath='{.data.rpcSecret}')"
+              if [ -z "${rpc_secret}" ]; then
+                generated_rpc_secret="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+                encoded_rpc_secret="$(printf '%s' "${generated_rpc_secret}" | base64 | tr -d '\n')"
+                kubectl patch secret garage-rpc-secret -n "${namespace}" --type=merge \
+                  -p "{\"data\":{\"rpcSecret\":\"${encoded_rpc_secret}\"}}" >/dev/null
+              fi
+
+              admin_token="$(kubectl get secret garage-admin-token -n "${namespace}" -o jsonpath='{.data.token}')"
+              if [ -z "${admin_token}" ]; then
+                generated_admin_token="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+                encoded_admin_token="$(printf '%s' "${generated_admin_token}" | base64 | tr -d '\n')"
+                encoded_admin_credential="$(printf 'Bearer %s' "${generated_admin_token}" | base64 | tr -d '\n')"
+                kubectl patch secret garage-admin-token -n "${namespace}" --type=merge \
+                  -p "{\"data\":{\"token\":\"${encoded_admin_token}\",\"credential\":\"${encoded_admin_credential}\"}}" >/dev/null
+              fi
+          env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true

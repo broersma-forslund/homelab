@@ -1,0 +1,28 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: garage-s3-root-public
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-http01
+spec:
+  parentRef:
+    name: public
+    namespace: envoy-gateway
+    group: gateway.networking.k8s.io
+    kind: Gateway
+  listeners:
+    - name: s3-root-https
+      hostname: s3backup.mobrockers.com
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: garage-s3-root-tls
+    - name: s3-root-http
+      hostname: s3backup.mobrockers.com
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same

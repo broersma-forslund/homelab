@@ -1,0 +1,10 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: HTTPRouteFilter
+metadata:
+  name: garage-admin-credential-injection
+spec:
+  credentialInjection:
+    overwrite: true
+    credential:
+      valueRef:
+        name: garage-admin-token

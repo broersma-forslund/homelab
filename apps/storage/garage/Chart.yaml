@@ -1,0 +1,8 @@
+apiVersion: v2
+name: garage
+version: 0.0.0
+
+dependencies:
+  - name: garage
+    repository: https://garagehq.deuxfleurs.fr/_helm
+    version: 0.10.7
