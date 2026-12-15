@@ -38,12 +38,12 @@ spec:
               fi
 
               admin_token="$(kubectl get secret garage-admin-token -n "${namespace}" -o jsonpath='{.data.token}')"
-              admin_credential="$(kubectl get secret garage-admin-token -n "${namespace}" -o jsonpath='{.data.credential}')"
-              if [ -z "${admin_token}" ] || [ "${admin_token}" != "${admin_credential}" ]; then
+              if [ -z "${admin_token}" ]; then
                 generated_admin_token="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
                 encoded_admin_token="$(printf '%s' "${generated_admin_token}" | base64 | tr -d '\n')"
+                encoded_admin_credential="$(printf 'Bearer %s' "${generated_admin_token}" | base64 | tr -d '\n')"
                 kubectl patch secret garage-admin-token -n "${namespace}" --type=merge \
-                  -p "{\"data\":{\"token\":\"${encoded_admin_token}\",\"credential\":\"${encoded_admin_token}\"}}" >/dev/null
+                  -p "{\"data\":{\"token\":\"${encoded_admin_token}\",\"credential\":\"${encoded_admin_credential}\"}}" >/dev/null
               fi
           env:
             - name: POD_NAMESPACE
