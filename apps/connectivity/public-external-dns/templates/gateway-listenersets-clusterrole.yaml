@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: public-external-dns-gateway-listenersets
+rules:
+  - apiGroups:
+      - gateway.networking.k8s.io
+    resources:
+      - listenersets
+    verbs:
+      - get
+      - list
+      - watch

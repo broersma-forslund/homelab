@@ -1,0 +1,19 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: garage-s3-buckets-private
+spec:
+  parentRef:
+    name: private
+    namespace: envoy-gateway
+    group: gateway.networking.k8s.io
+    kind: Gateway
+  listeners:
+    - name: s3-buckets
+      hostname: "*.s3backup.mobrockers.com"
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: garage-s3backup-wildcard-tls

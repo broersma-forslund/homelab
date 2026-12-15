@@ -11,6 +11,7 @@ cert-manager:
   config:
     featureGates:
       ACMEUseARI: true
+      ListenerSets: true
     leaderElectionConfig:
       namespace: cert-manager
     acmeDNS01Config:

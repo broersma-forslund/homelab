@@ -83,16 +83,8 @@ storage:
 
 s3Route:
   timeout: 15m
-  parentRefs:
-    - name: public
-      namespace: envoy-gateway
-      sectionName: web-https
-    - name: private
-      namespace: envoy-gateway
-      sectionName: web-https
 
 webAdmin:
-  hostname: garage.mobrockers.com
   oidc:
     issuer: https://authentik.mobrockers.com/application/o/garage/
     clientID: "8QdLx7WCHx04126wmMLqi66GdODYg1XVtTarO23Q"

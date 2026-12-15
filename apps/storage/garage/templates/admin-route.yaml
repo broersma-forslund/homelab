@@ -4,9 +4,16 @@ metadata:
   name: garage-admin
 spec:
   parentRefs:
-    {{- toYaml .Values.s3Route.parentRefs | nindent 4 }}
+    - name: garage-admin-ui-public
+      group: gateway.networking.k8s.io
+      kind: ListenerSet
+      sectionName: admin-https
+    - name: garage-admin-ui-private
+      group: gateway.networking.k8s.io
+      kind: ListenerSet
+      sectionName: admin-https
   hostnames:
-    - {{ .Values.webAdmin.hostname | quote }}
+    - garage.mobrockers.com
   rules:
     - filters:
         - type: ExtensionRef

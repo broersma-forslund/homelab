@@ -13,5 +13,5 @@ spec:
     clientID: {{ required "webAdmin.oidc.clientID must be set to your Authentik client ID before deployment" .Values.webAdmin.oidc.clientID | quote }}
     clientSecret:
       name: garage-oidc-secret
-    redirectURL: {{ printf "https://%s/oauth2/callback" .Values.webAdmin.hostname | quote }}
+    redirectURL: https://garage.mobrockers.com/oauth2/callback
     logoutPath: /oauth2/logout

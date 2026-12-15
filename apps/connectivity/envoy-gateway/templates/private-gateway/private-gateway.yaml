@@ -13,6 +13,12 @@ spec:
       group: gateway.envoyproxy.io
       kind: EnvoyProxy
       name: private-gateway-infra
+  allowedListeners:
+    namespaces:
+      from: Selector
+      selector:
+        matchLabels:
+          gateway-access: shared
   listeners:
    - name: web-https
      protocol: HTTPS

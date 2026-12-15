@@ -1,0 +1,12 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: private-external-dns-gateway-listenersets
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: private-external-dns-gateway-listenersets
+subjects:
+  - kind: ServiceAccount
+    name: private-external-dns
+    namespace: private-external-dns
