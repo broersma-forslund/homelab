@@ -6,8 +6,9 @@ garage:
     dbEngine: sqlite
     existingRpcSecret: garage-rpc-secret
     metadataAutoSnapshotInterval: 6h
-    # Single-node mode does not need GarageNode discovery RBAC.
-    noClusterRole: null
+    # Single-node mode does not need GarageNode discovery RBAC so limit to namespace.
+    kubernetesSkipCrd: true
+    noClusterRole: true
     s3:
       api:
         region: garage
