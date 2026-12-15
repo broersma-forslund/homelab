@@ -27,6 +27,10 @@ garage:
   nodeSelector:
     kubernetes.io/hostname: njord-gpu1
 
+  tolerations:
+    - key: node-role.kubernetes.io/gpu
+      operator: Exists
+
   environment:
     - name: GARAGE_ADMIN_TOKEN
       valueFrom:
