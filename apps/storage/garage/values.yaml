@@ -22,7 +22,7 @@ garage:
       size: 5Gi
       storageClass: garage-local
     data:
-      size: 1.8Ti
+      size: 2Ti
       storageClass: garage-local
 
   nodeSelector:
