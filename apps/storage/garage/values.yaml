@@ -95,4 +95,4 @@ webAdmin:
   hostname: garage.mobrockers.com
   oidc:
     issuer: https://authentik.mobrockers.com/application/o/garage/
-    clientID: ""
+    clientID: "8QdLx7WCHx04126wmMLqi66GdODYg1XVtTarO23Q"
