@@ -2,8 +2,6 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: garage-init-rpc-secret
-  annotations:
-    argocd.argoproj.io/sync-wave: "-4"
 rules:
   - apiGroups:
       - ""
