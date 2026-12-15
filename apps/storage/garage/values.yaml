@@ -19,7 +19,7 @@ garage:
   persistence:
     meta:
       size: 5Gi
-      storageClass: ceph-block
+      storageClass: garage-local
     data:
       size: 1.8Ti
       storageClass: garage-local
@@ -76,10 +76,6 @@ secretInit:
   image:
     repository: alpine/kubectl
     tag: 1.37.4
-
-storage:
-  data:
-    mountPath: /var/mnt/garage-data
 
 s3Route:
   timeout: 15m

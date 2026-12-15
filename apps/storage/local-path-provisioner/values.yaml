@@ -6,15 +6,36 @@ local-path-provisioner:
     - key: node-role.kubernetes.io/gpu
       operator: Exists
 
-  nodePathMap:
-    - node: njord-gpu1
-      paths:
-        - /var/mnt/local-nvme
-    - node: DEFAULT_PATH_FOR_NON_LISTED_NODES
-      paths: [] # Refuses to provision local volumes on any other host
+  nodePathMap: []
+
   storageClass:
-    name: local-nvme
     provisionerName: rancher.io/local-path
-    defaultClass: false
-    reclaimPolicy: Delete
-    volumeBindingMode: WaitForFirstConsumer
+
+  storageClassConfigs:
+    local-nvme:
+      storageClass:
+        create: true
+        defaultClass: false
+        defaultVolumeType: hostPath
+        reclaimPolicy: Delete
+        volumeBindingMode: WaitForFirstConsumer
+      nodePathMap:
+        - node: njord-gpu1
+          paths:
+            - /var/mnt/local-nvme
+        - node: DEFAULT_PATH_FOR_NON_LISTED_NODES
+          paths: []
+
+    garage-local:
+      storageClass:
+        create: true
+        defaultClass: false
+        defaultVolumeType: hostPath
+        reclaimPolicy: Retain
+        volumeBindingMode: WaitForFirstConsumer
+      nodePathMap:
+        - node: njord-gpu1
+          paths:
+            - /var/mnt/garage-data
+        - node: DEFAULT_PATH_FOR_NON_LISTED_NODES
+          paths: []
