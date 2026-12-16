@@ -68,6 +68,11 @@ rook-ceph-cluster:
         replicated:
           size: 2
       allowUsersInNamespaces: ['*']
+      hosting:
+        advertiseEndpoint:
+          dnsName: rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc
+          useTls: true
+          port: 443
       gateway:
         hostNetwork: false
         port: 80
