@@ -1,0 +1,58 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: velero-rgw-ca-sync
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 3
+  template:
+    spec:
+      serviceAccountName: velero-rgw-ca-sync
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: sync-ca
+          image: alpine/kubectl:1.37.4
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: HOME
+              value: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              set -eu
+              ca_bundle="$(base64 /ca/ca.crt | tr -d '\n')"
+              existing_ca="$(kubectl get secret velero-rgw-ca --namespace {{ .Release.Namespace }} -o jsonpath='{.data.ca-bundle\.crt}')"
+              if [ "$existing_ca" != "$ca_bundle" ]; then
+                kubectl patch secret velero-rgw-ca --namespace {{ .Release.Namespace }} --type=merge \
+                  -p "{\"data\":{\"ca-bundle.crt\":\"${ca_bundle}\"}}" >/dev/null
+              fi
+          volumeMounts:
+            - name: ca-bundle
+              mountPath: /ca
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: ca-bundle
+          configMap:
+            name: svc-cluster-local-bundle
+            items:
+              - key: ca.crt
+                path: ca.crt
+        - name: tmp
+          emptyDir: {}

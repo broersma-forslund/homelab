@@ -13,9 +13,12 @@ spec:
   isCA: true
   commonName: svc.cluster.local
   secretName: svc-cluster-local-ca-secret
+  duration: 43800h
+  renewBefore: 4380h
   privateKey:
     algorithm: ECDSA
     size: 256
+    rotationPolicy: Never
   issuerRef:
     name: trust-manager-selfsigned-issuer
     kind: ClusterIssuer
