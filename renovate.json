@@ -28,6 +28,21 @@
       "automerge": true
     },
     {
+      "description": "Pin digests for home-operations container images",
+      "matchManagers": ["helm-values"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/home-operations/bazarr",
+        "ghcr.io/home-operations/plex",
+        "ghcr.io/home-operations/prowlarr",
+        "ghcr.io/home-operations/radarr",
+        "ghcr.io/home-operations/sabnzbd",
+        "ghcr.io/home-operations/sonarr",
+        "ghcr.io/home-operations/tautulli"
+      ],
+      "pinDigests": true
+    },
+    {
       "description": "Group Rook OCI chart updates across application directories",
       "matchManagers": ["helmv3"],
       "matchDatasources": ["docker"],
