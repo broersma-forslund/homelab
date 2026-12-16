@@ -25,6 +25,7 @@ rook-ceph-cluster:
         dnsNames:
         - 's3.mobrockers.com'
       gateway:
+        hostNetwork: false
         port: 80
         securePort: 443
         sslCertificateRef: rook-ceph-rgw-ceph-objectstore-tls
@@ -68,6 +69,7 @@ rook-ceph-cluster:
           size: 2
       allowUsersInNamespaces: ['*']
       gateway:
+        hostNetwork: false
         port: 80
         securePort: 443
         sslCertificateRef: rook-ceph-rgw-ceph-objectstore-hdd-tls

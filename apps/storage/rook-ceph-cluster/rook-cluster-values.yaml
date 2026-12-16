@@ -6,6 +6,8 @@ rook-ceph-cluster:
   monitoring:
     enabled: true
     createPrometheusRules: true
+    exporter:
+      hostNetwork: false
 
   route:
     dashboard:
