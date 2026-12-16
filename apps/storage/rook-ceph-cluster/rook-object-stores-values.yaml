@@ -20,12 +20,14 @@ rook-ceph-cluster:
       hosting:
         advertiseEndpoint:
           dnsName: rook-ceph-rgw-ceph-objectstore.rook-ceph.svc
-          useTls: false
-          port: 80
+          useTls: true
+          port: 443
         dnsNames:
         - 's3.mobrockers.com'
       gateway:
         port: 80
+        securePort: 443
+        sslCertificateRef: rook-ceph-rgw-ceph-objectstore-tls
         resources:
           requests:
             cpu: 10m
@@ -67,6 +69,8 @@ rook-ceph-cluster:
       allowUsersInNamespaces: ['*']
       gateway:
         port: 80
+        securePort: 443
+        sslCertificateRef: rook-ceph-rgw-ceph-objectstore-hdd-tls
         resources:
           requests:
             cpu: 10m

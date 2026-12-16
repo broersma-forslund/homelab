@@ -10,7 +10,7 @@ spec:
   rules:
   - backendRefs:
     - name: rook-ceph-rgw-ceph-objectstore
-      port: 80
+      port: 443
     timeouts:
       request: 0s
       backendRequest: 0s
