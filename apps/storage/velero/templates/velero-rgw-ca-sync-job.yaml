@@ -38,8 +38,9 @@ spec:
               ca_bundle="$(base64 /ca/ca.crt | tr -d '\n')"
               existing_ca="$(kubectl get secret velero-rgw-ca --namespace {{ .Release.Namespace }} -o jsonpath='{.data.ca-bundle\.crt}')"
               if [ "$existing_ca" != "$ca_bundle" ]; then
+                printf '{"data":{"ca-bundle.crt":"%s"}}\n' "$ca_bundle" > /tmp/velero-rgw-ca-patch.json
                 kubectl patch secret velero-rgw-ca --namespace {{ .Release.Namespace }} --type=merge \
-                  -p "{\"data\":{\"ca-bundle.crt\":\"${ca_bundle}\"}}" >/dev/null
+                  --patch-file=/tmp/velero-rgw-ca-patch.json >/dev/null
               fi
           volumeMounts:
             - name: ca-bundle
