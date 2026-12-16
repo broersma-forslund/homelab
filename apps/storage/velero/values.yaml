@@ -19,7 +19,7 @@ velero:
     - name: default
       provider: velero.io/aws
       bucket: velero-backups
-      default: true
+      default: false
       caCertRef:
         name: velero-rgw-ca
         key: ca-bundle.crt
@@ -28,6 +28,22 @@ velero:
         s3Url: https://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:443
         s3ForcePathStyle: "true"
         checksumAlgorithm: ""
+    - name: sse-c
+      provider: velero.io/aws
+      bucket: velero-backups-sse-c
+      default: true
+      caCertRef:
+        name: velero-rgw-ca
+        key: ca-bundle.crt
+      credential:
+        name: velero-backups-sse-c-s3-bucket-credentials
+        key: cloud
+      config:
+        region: us-east-1
+        s3Url: https://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:443
+        s3ForcePathStyle: "true"
+        checksumAlgorithm: ""
+        customerKeyEncryptionSecret: velero-s3-server-side-encryption-key/customer-key
 
     volumeSnapshotLocation: []
 
@@ -61,6 +77,7 @@ velero:
       useOwnerReferencesInBackup: true
       template:
         ttl: "72h"
+        storageLocation: sse-c
         includedResources:
           - persistentvolumeclaims
         labelSelector:
@@ -73,6 +90,7 @@ velero:
       useOwnerReferencesInBackup: true
       template:
         ttl: "720h"
+        storageLocation: sse-c
         includedResources:
           - persistentvolumeclaims
         labelSelector:
@@ -89,6 +107,7 @@ velero:
       useOwnerReferencesInBackup: true
       template:
         ttl: "24h"
+        storageLocation: sse-c
         includedResources:
           - persistentvolumeclaims
         labelSelector:
@@ -101,6 +120,7 @@ velero:
       useOwnerReferencesInBackup: true
       template:
         ttl: "192h"
+        storageLocation: sse-c
         includedResources:
           - persistentvolumeclaims
         labelSelector:

@@ -1,0 +1,7 @@
+apiVersion: objectbucket.io/v1alpha1
+kind: ObjectBucketClaim
+metadata:
+  name: velero-backups-sse-c
+spec:
+  bucketName: velero-backups-sse-c
+  storageClassName: ceph-bucket-hdd
