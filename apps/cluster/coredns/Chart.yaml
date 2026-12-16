@@ -4,5 +4,5 @@ version: 0.0.0
 
 dependencies:
   - name: coredns
-    version: 1.50.9
+    version: 1.50.10
     repository: oci://ghcr.io/coredns/charts
