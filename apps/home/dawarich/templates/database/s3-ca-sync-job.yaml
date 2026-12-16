@@ -1,0 +1,59 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: s3-ca-sync
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 3
+  template:
+    spec:
+      serviceAccountName: s3-ca-sync
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: sync-ca
+          image: alpine/kubectl:1.37.4
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: HOME
+              value: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              set -eu
+              ca_bundle="$(base64 /ca/ca.crt | tr -d '\n')"
+              existing_ca="$(kubectl get secret s3-ca --namespace {{ .Release.Namespace }} -o jsonpath='{.data.ca\.crt}')"
+              if [ "$existing_ca" != "$ca_bundle" ]; then
+                printf '{"data":{"ca.crt":"%s"}}\n' "$ca_bundle" > /tmp/s3-ca-patch.json
+                kubectl patch secret s3-ca --namespace {{ .Release.Namespace }} --type=merge \
+                  --patch-file=/tmp/s3-ca-patch.json >/dev/null
+              fi
+          volumeMounts:
+            - name: ca-bundle
+              mountPath: /ca
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: ca-bundle
+          configMap:
+            name: svc-cluster-local-bundle
+            items:
+              - key: ca.crt
+                path: ca.crt
+        - name: tmp
+          emptyDir: {}

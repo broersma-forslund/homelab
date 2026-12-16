@@ -18,7 +18,10 @@ immich:
       secretName: immich-cnpg-backup-bucket
       provider: s3
       s3:
-        endpoint: http://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:80
+        endpoint: https://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:443
+        endpointCA:
+          name: s3-ca
+          key: ca.crt
         accessKeyName: AWS_ACCESS_KEY_ID
         secretKeyName: AWS_SECRET_ACCESS_KEY
 

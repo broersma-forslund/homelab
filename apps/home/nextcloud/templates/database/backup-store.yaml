@@ -6,7 +6,10 @@ spec:
   retentionPolicy: {{ .Values.database.backups.retention }}
   configuration:
     destinationPath: s3://nextcloud-cnpg-backups/
-    endpointURL: http://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:80
+    endpointURL: https://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:443
+    endpointCA:
+      name: cnpg-rgw-ca
+      key: ca.crt
     s3Credentials:
       accessKeyId:
         name: nextcloud-cnpg-backup-bucket
