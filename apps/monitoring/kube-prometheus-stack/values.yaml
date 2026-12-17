@@ -35,7 +35,7 @@ kube-prometheus-stack:
       podMonitorSelectorNilUsesHelmValues: false
       serviceMonitorSelectorNilUsesHelmValues: false
       replicas: 2
-      retention: 90d
+      retentionSize: 190GB
       resources:
         requests:
           cpu: 300m
@@ -46,7 +46,7 @@ kube-prometheus-stack:
           spec:
             resources:
               requests:
-                storage: 110Gi
+                storage: 200Gi
 
   kube-state-metrics:
     revisionHistoryLimit: 0
