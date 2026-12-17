@@ -16,18 +16,6 @@ velero:
   configuration:
     defaultSnapshotMoveData: true
     backupStorageLocation:
-    - name: default
-      provider: velero.io/aws
-      bucket: velero-backups
-      default: false
-      caCertRef:
-        name: velero-rgw-ca
-        key: ca-bundle.crt
-      config:
-        region: us-east-1
-        s3Url: https://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:443
-        s3ForcePathStyle: "true"
-        checksumAlgorithm: ""
     - name: sse-c
       provider: velero.io/aws
       bucket: velero-backups-sse-c
