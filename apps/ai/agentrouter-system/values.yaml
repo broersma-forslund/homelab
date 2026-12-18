@@ -80,6 +80,6 @@ initSecretJob:
   image:
     registry: docker.io
     repository: alpine/kubectl
-    tag: 1.37.4
+    tag: 1.38.0
     pullPolicy: IfNotPresent
   resources: {}
