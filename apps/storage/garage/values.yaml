@@ -80,7 +80,7 @@ garage:
 secretInit:
   image:
     repository: alpine/kubectl
-    tag: 1.37.4
+    tag: 1.38.0
 
 s3Route:
   timeout: 15m
