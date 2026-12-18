@@ -1,7 +1,7 @@
 apiVersion: objectbucket.io/v1alpha1
 kind: ObjectBucketClaim
 metadata:
-  name: nextcloud-cnpg-backup-bucket
+  name: nextcloud-cnpg-backup-bucket-sse-c
 spec:
-  bucketName: nextcloud-cnpg-backups
+  bucketName: nextcloud-cnpg-backups-sse-c
   storageClassName: ceph-bucket-hdd

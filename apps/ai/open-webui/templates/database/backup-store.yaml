@@ -17,3 +17,6 @@ spec:
       secretAccessKey:
         name: {{ .Values.database.backups.secretName }}
         key: AWS_SECRET_ACCESS_KEY
+      sseCustomerKey:
+        name: cnpg-sse-c-key
+        key: sse-c-key

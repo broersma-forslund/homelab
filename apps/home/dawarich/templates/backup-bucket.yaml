@@ -1,7 +1,7 @@
 apiVersion: objectbucket.io/v1alpha1
 kind: ObjectBucketClaim
 metadata:
-  name: dawarich-cnpg-backup-bucket
+  name: dawarich-cnpg-backup-bucket-sse-c
 spec:
-  bucketName: dawarich-cnpg-backups
+  bucketName: dawarich-cnpg-backups-sse-c
   storageClassName: ceph-bucket-hdd

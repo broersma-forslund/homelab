@@ -115,10 +115,10 @@ database:
     tag: "18.4-1.1.1"
   backups:
     enabled: true
-    destination: s3://open-webui-cnpg-backups/
+    destination: s3://open-webui-cnpg-backups-sse-c/
     retention: 8d
     schedule: '0 0 0 * * *'
-    secretName: open-webui-cnpg-backup-bucket
+    secretName: open-webui-cnpg-backup-bucket-sse-c
 
 # Init Secret Job Configuration
 # Generates WEBUI_SECRET_KEY on cluster startup if not present

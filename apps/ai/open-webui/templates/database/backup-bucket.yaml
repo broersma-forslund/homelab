@@ -1,7 +1,7 @@
 apiVersion: objectbucket.io/v1alpha1
 kind: ObjectBucketClaim
 metadata:
-  name: open-webui-cnpg-backup-bucket
+  name: open-webui-cnpg-backup-bucket-sse-c
 spec:
-  bucketName: open-webui-cnpg-backups
+  bucketName: open-webui-cnpg-backups-sse-c
   storageClassName: ceph-bucket-hdd

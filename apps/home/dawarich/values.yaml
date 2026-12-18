@@ -11,10 +11,10 @@ dawarich:
   database:
     backups:
       enabled: true
-      destination: s3://dawarich-cnpg-backups/
+      destination: s3://dawarich-cnpg-backups-sse-c/
       retention: 8d
       schedule: '0 0 0 * * *'
-      secretName: dawarich-cnpg-backup-bucket
+      secretName: dawarich-cnpg-backup-bucket-sse-c
       provider: s3
       s3:
         endpoint: https://rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:443
@@ -23,6 +23,9 @@ dawarich:
           key: ca.crt
         accessKeyName: AWS_ACCESS_KEY_ID
         secretKeyName: AWS_SECRET_ACCESS_KEY
+        sseCustomerKey:
+          name: s3-sse-c
+          key: key
   ingress:
     enabled: false
   route:

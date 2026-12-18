@@ -1,7 +1,7 @@
 apiVersion: objectbucket.io/v1alpha1
 kind: ObjectBucketClaim
 metadata:
-  name: authentik-cnpg-backup-bucket
+  name: authentik-cnpg-backup-bucket-sse-c
 spec:
-  bucketName: authentik-cnpg-backups
+  bucketName: authentik-cnpg-backups-sse-c
   storageClassName: ceph-bucket-hdd

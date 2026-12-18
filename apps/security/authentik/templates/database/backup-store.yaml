@@ -12,8 +12,11 @@ spec:
       key: ca.crt
     s3Credentials:
       accessKeyId:
-        name: {{ .Values.database.backups.secretName }}
+        name: authentik-cnpg-backup-bucket-sse-c
         key: AWS_ACCESS_KEY_ID
       secretAccessKey:
-        name: {{ .Values.database.backups.secretName }}
+        name: authentik-cnpg-backup-bucket-sse-c
         key: AWS_SECRET_ACCESS_KEY
+      sseCustomerKey:
+        name: cnpg-sse-c-key
+        key: sse-c-key

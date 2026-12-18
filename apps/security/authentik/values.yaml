@@ -61,7 +61,6 @@ authentik:
 database:
   backups:
     enabled: true
-    destination: s3://authentik-cnpg-backups/
+    destination: s3://authentik-cnpg-backups-sse-c/
     retention: 8d
     schedule: '0 0 0 * * *'
-    secretName: authentik-cnpg-backup-bucket
