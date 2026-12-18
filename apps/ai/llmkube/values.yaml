@@ -91,7 +91,7 @@ agentrouter:
       gateways:
         - embeddings
   tokenJob:
-    image: docker.io/alpine/kubectl:1.37.4
+    image: docker.io/alpine/kubectl:1.38.0
     resources:
       requests:
         cpu: 10m
