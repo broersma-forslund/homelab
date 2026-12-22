@@ -10,3 +10,27 @@ intel-gpu-resource-driver-chart:
         operator: Exists
     healthMonitoring:
       enabled: false
+
+drm-exporter:
+  nodeSelector:
+    kubernetes.io/arch: amd64
+
+  hostAccess:
+    devCpu: ""
+
+  securityContext:
+    capabilities:
+      add:
+        - PERFMON
+
+  dra:
+    enabled: true
+    deviceClassName: gpu.intel.com
+
+  monitoring:
+    serviceMonitor:
+      enabled: true
+    dashboards:
+      enabled: true
+      annotations:
+        com.grafana/dashboard-folder: "Intel iGPU"
