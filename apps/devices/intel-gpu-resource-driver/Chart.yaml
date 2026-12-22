@@ -6,3 +6,6 @@ dependencies:
   - name: intel-gpu-resource-driver-chart
     version: 0.12.1
     repository: oci://ghcr.io/intel
+  - name: drm-exporter
+    version: 0.3.7
+    repository: oci://ghcr.io/home-operations/charts
