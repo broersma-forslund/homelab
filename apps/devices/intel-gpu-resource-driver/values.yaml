@@ -18,8 +18,7 @@ drm-exporter:
   - key: node-role.kubernetes.io/gpu
     operator: Exists
   nodeSelector:
-    kubernetes.io/arch: amd64
-    feature.node.kubernetes.io/pci-0300_8086.present: "true"
+    intel.feature.node.kubernetes.io/gpu: "true"
 
   securityContext:
     capabilities:
