@@ -24,5 +24,4 @@ spec:
           name: kopiur-backups
       tls:
         caBundleRef:
-          namespace: {{ .Release.Namespace }}
           configMapName: svc-cluster-local-bundle
