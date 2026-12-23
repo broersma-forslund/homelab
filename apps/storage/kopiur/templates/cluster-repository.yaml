@@ -1,0 +1,28 @@
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: ClusterRepository
+metadata:
+  name: local-rgw
+spec:
+  create:
+    enabled: true
+  encryption:
+    passwordSecretRef:
+      namespace: {{ .Release.Namespace }}
+      name: kopiur-repo-credentials
+      key: repository-password
+  credentialProjection:
+    allowed: true
+  allowedNamespaces:
+    all: true
+  backend:
+    s3:
+      bucket: kopiur-backups
+      endpoint: rook-ceph-rgw-ceph-objectstore-hdd.rook-ceph.svc:443
+      auth:
+        secretRef:
+          namespace: {{ .Release.Namespace }}
+          name: kopiur-backups
+      tls:
+        caBundleRef:
+          namespace: {{ .Release.Namespace }}
+          configMapName: svc-cluster-local-bundle
