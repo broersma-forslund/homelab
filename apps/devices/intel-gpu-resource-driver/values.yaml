@@ -16,7 +16,7 @@ intel-gpu-resource-driver-chart:
 drm-exporter:
   tolerations:
   - key: node-role.kubernetes.io/gpu
-  operator: Exists
+    operator: Exists
   nodeSelector:
     kubernetes.io/arch: amd64
     feature.node.kubernetes.io/pci-0300_8086.present: "true"
