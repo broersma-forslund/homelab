@@ -24,4 +24,4 @@ spec:
           name: kopiur-backups
       tls:
         caBundleRef:
-          configMapName: svc-cluster-local-bundle
+          configMapName: svc-cluster-local-ca-only-bundle
