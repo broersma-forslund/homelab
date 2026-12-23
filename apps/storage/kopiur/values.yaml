@@ -1,0 +1,11 @@
+kopiur:
+  features:
+    credentialProjection:
+      enabled: true
+  monitoring:
+    serviceMonitor:
+      enabled: true
+    dashboards:
+      enabled: true
+      folderAnnotation: com.grafana/dashboard-folder
+      folder: Kopia

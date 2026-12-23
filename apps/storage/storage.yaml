@@ -18,6 +18,8 @@ apps:
       - rook-object-stores-values.yaml
     velero:
       deploy: true
+    kopiur:
+      deploy: true
     cloudnative-postgres:
       deploy: true
     garage:
