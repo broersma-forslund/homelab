@@ -8,6 +8,8 @@ intel-gpu-resource-driver-chart:
     tolerations:
       - key: node-role.kubernetes.io/gpu
         operator: Exists
+    sharing:
+      maxShares: 4
     healthMonitoring:
       enabled: false
 
