@@ -1,0 +1,24 @@
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: immich-data-backup
+spec:
+  repository:
+    kind: ClusterRepository
+    name: local-rgw
+  credentialProjection:
+    enabled: true
+  sources:
+    - pvc:
+        name: immich-library
+  copyMethod: Snapshot
+  groupBy: None
+  volumeSnapshotClassName: ceph-filesystem
+  staging:
+    storageClassName: kopiur-cephfs-shallow
+    accessModes:
+      - ReadOnlyMany
+  retention:
+    keepHourly: 24
+    keepDaily: 30
+    keepWeekly: 8

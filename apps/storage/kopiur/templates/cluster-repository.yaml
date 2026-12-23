@@ -25,3 +25,7 @@ spec:
       tls:
         caBundleRef:
           configMapName: svc-cluster-local-ca-only-bundle
+  onNamespaceDelete: Orphan
+  scheduleDefaults:
+    timezone: Europe/Stockholm
+    jitter: 20m

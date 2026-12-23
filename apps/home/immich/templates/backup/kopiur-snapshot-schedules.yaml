@@ -1,0 +1,9 @@
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: immich-data-backup-hourly
+spec:
+  policyRef:
+    name: immich-data-backup
+  schedule:
+    cron: "H * * * *"
