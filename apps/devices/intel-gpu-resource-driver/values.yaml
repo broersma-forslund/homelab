@@ -14,11 +14,12 @@ intel-gpu-resource-driver-chart:
       enabled: false
 
 drm-exporter:
+  tolerations:
+  - key: node-role.kubernetes.io/gpu
+  operator: Exists
   nodeSelector:
     kubernetes.io/arch: amd64
-
-  hostAccess:
-    devCpu: ""
+    feature.node.kubernetes.io/pci-0300_8086.present: "true"
 
   securityContext:
     capabilities:
