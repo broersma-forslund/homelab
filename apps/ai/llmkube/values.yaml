@@ -3,9 +3,6 @@ llmkube:
     install: true
     keep: false
 
-  priorityClasses:
-    enabled: false
-
   webhook:
     certManager:
       enabled: true
