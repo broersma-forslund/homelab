@@ -15,3 +15,7 @@ route:
   - name: public
     namespace: envoy-gateway
     sectionName: web-https
+
+kopiur-backup-rbd:
+  pvcNames:
+    - seerr-data

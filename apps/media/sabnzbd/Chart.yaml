@@ -1,3 +1,8 @@
 apiVersion: v2
 name: sabnzbd
-version: 1.0.0
+version: 0.0.0
+
+dependencies:
+  - name: kopiur-backup-rbd
+    version: 0.0.0
+    repository: file://../../_local/kopiur-backup-rbd

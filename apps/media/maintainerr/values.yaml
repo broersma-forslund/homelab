@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/maintainerr/maintainerr
-  tag: 3.34.0
+  tag: 3.35.0
 
 route:
   enabled: true
@@ -13,3 +13,7 @@ route:
   - name: public
     namespace: envoy-gateway
     sectionName: web-https
+
+kopiur-backup-rbd:
+  pvcNames:
+    - maintainerr-data

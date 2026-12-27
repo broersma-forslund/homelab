@@ -12,8 +12,8 @@ tuppr:
 talos:
     image:
       repository: ghcr.io/siderolabs/talos
-      tag: v1.14.8
+      tag: v1.15.0
 kubernetes:
   image:
     repository: ghcr.io/siderolabs/kubelet
-    tag: v1.37.4
+    tag: v1.38.0

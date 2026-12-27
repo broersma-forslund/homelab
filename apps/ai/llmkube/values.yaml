@@ -3,9 +3,6 @@ llmkube:
     install: true
     keep: false
 
-  priorityClasses:
-    enabled: false
-
   webhook:
     certManager:
       enabled: true
@@ -69,11 +66,11 @@ llamacpp:
   cuda:
     image:
       repository: ghcr.io/ggml-org/llama.cpp
-      tag: server-cuda13@sha256:bb35e42ee004c2a292877b6a514b0dc682d0b8f49f0142438ab08c2300ba6d84
+      tag: server-cuda13@sha256:bb863d9de7a67804746f148f89d834dc8b37de258ea6b8f0075ab601c84381a7
   intel:
     image:
       repository: ghcr.io/ggml-org/llama.cpp
-      tag: server-intel@sha256:153a364bf600ce450802a3aa3a9e8f15294e419cf8834e4ac54164432cfe8ab9
+      tag: server-intel@sha256:4066026eabdcc05182df7145037ef0529048cf0f3acc451c50cd2b9a5ba475d8
 
 agentrouter:
   tls:

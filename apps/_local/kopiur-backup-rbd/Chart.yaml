@@ -1,0 +1,4 @@
+apiVersion: v2
+name: kopiur-backup-rbd
+version: 0.0.0
+description: Kopiur snapshots for Ceph RBD PVCs

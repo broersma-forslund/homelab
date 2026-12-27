@@ -1,0 +1,28 @@
+{{- $pvcNames := required "pvcNames must contain at least one PVC name" .Values.pvcNames }}
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: {{ printf "%s-data-backup" .Release.Name | trunc 63 | trimSuffix "-" | quote }}
+spec:
+  repository:
+    kind: ClusterRepository
+    name: local-rgw
+  sources:
+{{ range $pvcName := $pvcNames }}
+    - pvc:
+        name: {{ $pvcName | quote }}
+{{ end }}
+  copyMethod: Snapshot
+  groupBy: None
+  defaultDeletionPolicy: Delete
+  volumeSnapshotClassName: ceph-filesystem
+  staging:
+    storageClassName: kopiur-cephfs-shallow
+    accessModes:
+      - ReadOnlyMany
+  retention:
+    keepHourly: 24
+    keepDaily: 30
+    keepWeekly: 8
+  credentialProjection:
+    enabled: true

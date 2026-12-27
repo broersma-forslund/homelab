@@ -45,3 +45,16 @@ spec:
   target:
     configMap:
       key: ca.crt
+---
+apiVersion: trust.cert-manager.io/v1alpha1
+kind: Bundle
+metadata:
+  name: svc-cluster-local-ca-only-bundle
+spec:
+  sources:
+  - secret:
+      name: svc-cluster-local-ca-secret
+      key: tls.crt
+  target:
+    configMap:
+      key: ca.crt

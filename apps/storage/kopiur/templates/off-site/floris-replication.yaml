@@ -1,0 +1,18 @@
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: RepositoryReplication
+metadata:
+  name: local-rgw-to-floris
+spec:
+  sourceRef:
+    kind: ClusterRepository
+    name: local-rgw
+  destination:
+    s3:
+      bucket: kopiur-rouke
+      endpoint: s3.garage.feddema.dev
+      region: garage
+      auth:
+        secretRef:
+          name: floris-s3-credentials
+  schedule:
+    cron: "0 3 * * *"
