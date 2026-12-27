@@ -4,7 +4,6 @@ apps:
       deploy: true
     nvidia-gpu-resource-driver:
       deploy: true
-      autoSync: false
       skipCrds: true
     nvidia-gpu-operator:
       deploy: true
