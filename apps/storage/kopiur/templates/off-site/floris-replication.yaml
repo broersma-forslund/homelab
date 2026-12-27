@@ -9,7 +9,7 @@ spec:
   destination:
     s3:
       bucket: kopiur-rouke
-      endpoint: garage.feddema.dev
+      endpoint: s3.garage.feddema.dev
       region: garage
       auth:
         secretRef:
