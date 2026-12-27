@@ -1,8 +1,0 @@
-apiVersion: v2
-name: velero
-version: 0.0.0
-
-dependencies:
-  - name: velero
-    version: 12.2.6
-    repository: https://velero-io.github.io/helm-chart/

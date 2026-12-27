@@ -16,8 +16,6 @@ apps:
       - rook-cluster-values.yaml
       - rook-file-systems-values.yaml
       - rook-object-stores-values.yaml
-    velero:
-      deploy: true
     kopiur:
       deploy: true
     cloudnative-postgres:
