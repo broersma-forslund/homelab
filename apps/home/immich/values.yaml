@@ -61,3 +61,7 @@ immich:
         memory: 2Gi
       limits:
         memory: 6Gi
+
+kopiur-backup-cephfs:
+  pvcNames:
+    - immich-library

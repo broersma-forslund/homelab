@@ -35,3 +35,7 @@ route:
   - name: public
     namespace: envoy-gateway
     sectionName: web-https
+
+kopiur-backup-rbd:
+  pvcNames:
+    - zigbee2mqtt-data

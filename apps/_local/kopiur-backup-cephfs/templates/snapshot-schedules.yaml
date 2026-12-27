@@ -1,0 +1,12 @@
+{{- $policyName := printf "%s-data-backup" .Release.Name | trunc 63 | trimSuffix "-" }}
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotSchedule
+metadata:
+  name: {{ printf "%s-data-backup-hourly" .Release.Name | trunc 63 | trimSuffix "-" | quote }}
+spec:
+  policyRef:
+    name: {{ $policyName | quote }}
+  deletion:
+    onScheduleDelete: Delete
+  schedule:
+    cron: "H * * * *"

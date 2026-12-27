@@ -1,0 +1,4 @@
+apiVersion: v2
+name: kopiur-backup-cephfs
+version: 0.0.0
+description: Kopiur snapshots for CephFS PVCs
