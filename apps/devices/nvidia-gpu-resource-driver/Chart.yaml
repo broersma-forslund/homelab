@@ -4,7 +4,7 @@ version: 0.0.0
 
 dependencies:
   - name: gpu-operator
-    version: v26.3.1
+    version: v26.7.3
     repository: https://helm.ngc.nvidia.com/nvidia
   - name: dra-driver-nvidia-gpu
     version: 0.5.1
