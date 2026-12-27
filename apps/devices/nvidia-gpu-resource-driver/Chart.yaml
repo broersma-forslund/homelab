@@ -3,9 +3,6 @@ name: nvidia-gpu-resource-driver
 version: 0.0.0
 
 dependencies:
-  - name: gpu-operator
-    version: v26.7.3
-    repository: https://helm.ngc.nvidia.com/nvidia
   - name: dra-driver-nvidia-gpu
     version: 0.5.1
     repository: oci://registry.k8s.io/dra-driver-nvidia/charts

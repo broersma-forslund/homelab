@@ -5,6 +5,9 @@ apps:
     nvidia-gpu-resource-driver:
       deploy: true
       autoSync: false
+      skipCrds: true
+    nvidia-gpu-operator:
+      deploy: true
     network-devices:
       deploy: true
     node-feature-discovery:
