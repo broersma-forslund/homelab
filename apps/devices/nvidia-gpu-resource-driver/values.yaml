@@ -32,6 +32,11 @@ gpu-operator:
   hostPaths:
     driverInstallDir: /usr/local
 
+  daemonsets:
+    tolerations:
+      - key: node-role.kubernetes.io/gpu
+        operator: Exists
+
   driver:
     enabled: false
 
