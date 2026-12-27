@@ -30,11 +30,7 @@ open-webui:
   searxngQueryUrl: http://searxng.searxng.svc.cluster.local:8080/search?q=<query>
 
   extraEnvVars:
-    - name: AIOHTTP_CLIENT_SESSION_SSL
-      value: /etc/ssl/agentrouter/ca.crt
-    - name: SSL_CERT_FILE
-      value: /etc/ssl/agentrouter/ca.crt
-    - name: REQUESTS_CA_BUNDLE
+    - name: AIOHTTP_CLIENT_SSL_CERT_FILE
       value: /etc/ssl/agentrouter/ca.crt
     - name: DATABASE_URL
       valueFrom:
