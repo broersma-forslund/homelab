@@ -1,0 +1,20 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: agentrouter-reranker
+spec:
+  parentRefs:
+    - name: agentrouter-internal
+      sectionName: internal-service-api-key
+  rules:
+    - matches:
+        - method: POST
+          path:
+            type: Exact
+            value: /v1/rerank
+      timeouts:
+        request: 120s
+        backendRequest: 120s
+      backendRefs:
+        - name: llamacpp-bge-reranker-v2-m3
+          port: 8080

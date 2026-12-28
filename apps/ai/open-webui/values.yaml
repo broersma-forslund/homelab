@@ -34,6 +34,8 @@ open-webui:
       value: /etc/ssl/agentrouter/ca.crt
     - name: SSL_CERT_FILE
       value: /etc/ssl/agentrouter/ca.crt
+    - name: REQUESTS_CA_BUNDLE
+      value: /etc/ssl/agentrouter/ca.crt
     - name: DATABASE_URL
       valueFrom:
         secretKeyRef:
@@ -45,6 +47,11 @@ open-webui:
           name: open-webui-secret
           key: WEBUI_SECRET_KEY
     - name: EMBEDDING_OPENAI_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: agentrouter-token-openwebui-system
+          key: openwebui-system
+    - name: EXTERNAL_RERANKER_API_KEY
       valueFrom:
         secretKeyRef:
           name: agentrouter-token-openwebui-system
@@ -113,6 +120,23 @@ open-webui:
     enabled: false
   terminals:
     enabled: false
+
+webFetch:
+  searchResultCount: 5
+  loaderConcurrentRequests: 5
+  maxContentLength: 20000
+  playwright:
+    image:
+      repository: mcr.microsoft.com/playwright
+      tag: v1.60.0-noble
+    packageVersion: 1.60.0
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        memory: 2Gi
+    sharedMemorySize: 512Mi
 
 rag:
   baseUrl: https://agentrouter-internal.llmkube.svc.cluster.local/v1

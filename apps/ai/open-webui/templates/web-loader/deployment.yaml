@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: open-webui-playwright
+  labels:
+    app.kubernetes.io/name: open-webui-playwright
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: web-loader
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: open-webui-playwright
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: open-webui-playwright
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: web-loader
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: playwright
+          image: {{ printf "%s:%s" .Values.webFetch.playwright.image.repository .Values.webFetch.playwright.image.tag | quote }}
+          imagePullPolicy: IfNotPresent
+          workingDir: /home/pwuser
+          command:
+            - npx
+          args:
+            - -y
+            - playwright@{{ .Values.webFetch.playwright.packageVersion }}
+            - run-server
+            - --port
+            - "3000"
+            - --host
+            - 0.0.0.0
+          ports:
+            - name: playwright
+              containerPort: 3000
+              protocol: TCP
+          readinessProbe:
+            tcpSocket:
+              port: playwright
+          livenessProbe:
+            tcpSocket:
+              port: playwright
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources: {{ .Values.webFetch.playwright.resources | toYaml | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: shared-memory
+              mountPath: /dev/shm
+      volumes:
+        - name: shared-memory
+          emptyDir:
+            medium: Memory
+            sizeLimit: {{ .Values.webFetch.playwright.sharedMemorySize }}
