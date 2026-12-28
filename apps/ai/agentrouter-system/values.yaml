@@ -24,6 +24,8 @@ gateway-helm:
             namespaces:
               - agentrouter-system
               - llmkube
+              - wyoming-whisper
+              - wyoming-piper
       extensionApis:
         enableBackend: true
         enableEnvoyPatchPolicy: true
@@ -59,12 +61,19 @@ ai-gateway-helm:
       namespaces:
         - agentrouter-system
         - llmkube
+        - wyoming-whisper
+        - wyoming-piper
     mutatingWebhook:
       certManager:
         enable: true
       namespaceSelector:
-        matchLabels:
-          kubernetes.io/metadata.name: llmkube
+        matchExpressions:
+          - key: kubernetes.io/metadata.name
+            operator: In
+            values:
+              - llmkube
+              - wyoming-whisper
+              - wyoming-piper
     mcp:
       sessionEncryption:
         existingSecret: agentrouter-mcp-session-encryption

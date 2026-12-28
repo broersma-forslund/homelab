@@ -2,7 +2,7 @@
 {{- range .Values.modelRouter.backends }}
 {{- $chatServices = append $chatServices .inferenceServiceRef.name }}
 {{- end }}
-{{- range $group := list (dict "name" "chat" "services" $chatServices "gateways" (list "agentrouter" "agentrouter-agents")) (dict "name" "embeddings" "services" (list $.Values.embeddingRouter.backend.inferenceServiceRef.name) "gateways" (list "agentrouter-embeddings")) }}
+{{- range $group := list (dict "name" "chat" "services" $chatServices "gateways" (list "agentrouter-user" "agentrouter-external")) (dict "name" "embeddings" "services" (list $.Values.embeddingRouter.backend.inferenceServiceRef.name) "gateways" (list "agentrouter-internal")) }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy

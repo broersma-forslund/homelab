@@ -1,7 +1,8 @@
-{{- range $listener := list (dict "gateway" "agentrouter-agents" "name" "agents") (dict "gateway" "agentrouter-embeddings" "name" "embeddings") }}
+{{- range $name, $listener := .Values.agentrouter.listeners }}
+{{- if eq $listener.authMethod "api_key" }}
 {{- $tokens := list }}
 {{- range $.Values.agentrouter.apiTokens }}
-{{- if has $listener.name (default (list "agents") .gateways) }}
+{{- if has $name (default (list) .gateways) }}
 {{- $tokens = append $tokens . }}
 {{- end }}
 {{- end }}
@@ -9,13 +10,13 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy
 metadata:
-  name: agentrouter-{{ $listener.name }}
+  name: agentrouter-{{ $name }}
 spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: Gateway
       name: {{ $listener.gateway }}
-      sectionName: {{ $listener.name }}
+      sectionName: {{ $name }}
   {{- if $tokens }}
   apiKeyAuth:
     credentialRefs:
@@ -33,4 +34,5 @@ spec:
   authorization:
     defaultAction: Deny
   {{- end }}
+{{- end }}
 {{- end }}

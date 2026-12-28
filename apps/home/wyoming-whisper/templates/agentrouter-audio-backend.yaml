@@ -1,0 +1,22 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: agentrouter-whisper-openai-backend
+spec:
+  endpoints:
+    - fqdn:
+        hostname: wyoming-whisper.{{ .Release.Namespace }}.svc.cluster.local
+        port: 8555
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIServiceBackend
+metadata:
+  name: agentrouter-whisper-openai
+spec:
+  schema:
+    name: OpenAI
+    version: v1
+  backendRef:
+    name: agentrouter-whisper-openai-backend
+    kind: Backend
+    group: gateway.envoyproxy.io

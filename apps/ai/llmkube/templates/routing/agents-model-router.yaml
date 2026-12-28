@@ -5,7 +5,7 @@ metadata:
 spec:
   dataPlane: Gateway
   gatewayRef:
-    name: agentrouter-agents
+    name: agentrouter-external
   backends:
     {{- range .Values.modelRouter.backends }}
     - name: agents-{{ .name }}

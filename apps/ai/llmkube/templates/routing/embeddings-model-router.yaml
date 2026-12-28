@@ -5,7 +5,7 @@ metadata:
 spec:
   dataPlane: Gateway
   gatewayRef:
-    name: agentrouter-embeddings
+    name: agentrouter-internal
   backends:
     - {{ .Values.embeddingRouter.backend | toYaml | nindent 6 | trim }}
   rules:

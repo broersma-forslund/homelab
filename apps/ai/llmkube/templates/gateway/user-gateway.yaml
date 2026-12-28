@@ -1,7 +1,7 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
-  name: agentrouter-agents
+  name: agentrouter-user
 spec:
   gatewayClassName: agentrouter
   infrastructure:
@@ -10,9 +10,9 @@ spec:
       kind: EnvoyProxy
       name: agentrouter
   listeners:
-    - name: agents
+    - name: user-jwt
       protocol: HTTPS
-      port: 8443
+      port: 443
       tls:
         mode: Terminate
         certificateRefs:

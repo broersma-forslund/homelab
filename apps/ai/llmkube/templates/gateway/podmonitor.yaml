@@ -34,6 +34,6 @@ spec:
       - key: gateway.envoyproxy.io/owning-gateway-name
         operator: In
         values:
-          - agentrouter
-          - agentrouter-agents
-          - agentrouter-embeddings
+          - agentrouter-user
+          - agentrouter-external
+          - agentrouter-internal

@@ -25,7 +25,7 @@ spec:
             matchLabels:
               app.kubernetes.io/component: proxy
               app.kubernetes.io/managed-by: envoy-gateway
-              gateway.envoyproxy.io/owning-gateway-name: agentrouter-agents
+              gateway.envoyproxy.io/owning-gateway-name: agentrouter-internal
               gateway.envoyproxy.io/owning-gateway-namespace: llmkube
       ports:
         - protocol: TCP

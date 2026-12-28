@@ -1,7 +1,7 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
-  name: agentrouter-embeddings
+  name: agentrouter-internal
 spec:
   gatewayClassName: agentrouter
   infrastructure:
@@ -10,7 +10,7 @@ spec:
       kind: EnvoyProxy
       name: agentrouter
   listeners:
-    - name: embeddings
+    - name: internal-service-api-key
       protocol: HTTPS
       port: 443
       tls:
@@ -19,4 +19,12 @@ spec:
           - name: {{ .Values.agentrouter.tls.secretName }}
       allowedRoutes:
         namespaces:
-          from: Same
+          from: Selector
+          selector:
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: In
+                values:
+                  - llmkube
+                  - wyoming-whisper
+                  - wyoming-piper

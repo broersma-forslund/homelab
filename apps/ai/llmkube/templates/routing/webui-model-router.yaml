@@ -5,7 +5,7 @@ metadata:
 spec:
   dataPlane: Gateway
   gatewayRef:
-    name: agentrouter
+    name: agentrouter-user
   policy:
     auth:
       jwt:

@@ -20,8 +20,6 @@ llmkube:
     accessMode: ReadWriteOnce
 
   networkPolicies:
-    # Gateway-mode ingress is restricted by this wrapper's templates/network policies.
-    # Leave the upstream Proxy-mode policies disabled.
     enabled: false
 
   metrics:
@@ -76,17 +74,36 @@ agentrouter:
   tls:
     issuer: svc-cluster-local-issuer
     secretName: agentrouter-tls
+  listeners:
+    user-jwt:
+      gateway: agentrouter-user
+      authMethod: oidc
+      bufferLimit: 50Mi
+    external-api-key:
+      gateway: agentrouter-external
+      authMethod: api_key
+      bufferLimit: 50Mi
+      trustedForwardedHops: 1
+    internal-service-api-key:
+      gateway: agentrouter-internal
+      authMethod: api_key
+      bufferLimit: 50Mi
   oidc:
     # LLMKube's native JWT configuration validates issuer/signature/expiry, not audience.
     issuer: https://authentik.mobrockers.com/application/o/open-webui/
     jwksUri: https://authentik.mobrockers.com/application/o/open-webui/jwks/
   apiTokens:
     - name: homeassistant
+      gateways:
+        - external-api-key
     - name: rouke-copilot
       ownerEmail: "mobrockers@live.nl"
-    - name: openwebui-rag
       gateways:
-        - embeddings
+        - external-api-key
+    - name: openwebui-system
+      gateways:
+        - internal-service-api-key
+      replicateTo: open-webui
   tokenJob:
     image: docker.io/alpine/kubectl:1.38.0
     resources:

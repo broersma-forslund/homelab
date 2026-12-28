@@ -13,6 +13,6 @@ spec:
             value: /v1
       timeouts: {{ .Values.agentrouter.route.timeouts | toYaml | nindent 8 }}
       backendRefs:
-        - name: agentrouter-agents
+        - name: agentrouter-external
           port: 8443
 {{- end }}
