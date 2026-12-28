@@ -20,7 +20,6 @@ llmkube:
     accessMode: ReadWriteOnce
 
   networkPolicies:
-    # This wrapper restricts inference-backend ingress; keep upstream Proxy-mode policies disabled.
     enabled: false
 
   metrics:
