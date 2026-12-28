@@ -20,6 +20,7 @@ data:
 
   ENABLE_API_KEYS : "true"
   USER_PERMISSIONS_FEATURES_API_KEYS: "true"
+  ENABLE_FORWARD_USER_INFO_HEADERS: "true"
 
   # --- Tasks ---
   ENABLE_CONTEXT_COMPACTION: "true"
@@ -55,8 +56,10 @@ data:
   CHUNK_MIN_SIZE_TARGET: "200"
   ENABLE_HYBRID_SEARCH: "true"
   ENABLE_HYBRID_SEARCH_ENRICHED_TEXTS: "true"
-  RERANKING_ENGINE: ""
-  RERANKING_MODEL: "BAAI/bge-reranker-v2-m3"
+  RERANKING_ENGINE: "external"
+  RERANKING_MODEL: "bge-reranker-v2-m3"
+  EXTERNAL_RERANKER_URL: "https://agentrouter-internal.llmkube.svc.cluster.local/v1/rerank"
+  EXTERNAL_RERANKER_TIMEOUT: "120"
   RETRIEVAL_TOP_K: "25"
   RERANKING_TOP_K: "5"
   ENABLE_WEB_SEARCH: "true"
@@ -81,11 +84,11 @@ data:
   # Safe alongside the above: OFFLINE_MODE only blocks HuggingFace Hub downloads
   # (local sentence-transformers/whisper); OAuth, external LLM APIs, and web
   # search/RAG via external APIs remain functional.
-  OFFLINE_MODE: "false"
+  OFFLINE_MODE: "true"
   ENABLE_VERSION_UPDATE_CHECK: "false"
   HF_HUB_OFFLINE: "0"
   EMBEDDING_MODEL_AUTO_UPDATE: "false"
-  RERANKING_MODEL_AUTO_UPDATE: "true"
+  RERANKING_MODEL_AUTO_UPDATE: "false"
   WHISPER_MODEL_AUTO_UPDATE: "false"
 
   # --- Hardening: auth/session (Authentik SSO is the only login path) ---

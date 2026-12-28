@@ -1,0 +1,19 @@
+apiVersion: inference.llmkube.dev/v1alpha1
+kind: InferenceService
+metadata:
+  name: llamacpp-bge-reranker-v2-m3
+spec:
+  modelRef: bge-reranker-v2-m3
+  runtime: llamacpp
+  mode: rerank
+  parallelSlots: 1
+  contextSize: 8192
+  batchSize: 2048
+  uBatchSize: 2048
+  resources:
+    cpu: "2"
+    memory: 1Gi
+    memoryLimit: 3Gi
+  extraArgs:
+    - --threads
+    - "4"

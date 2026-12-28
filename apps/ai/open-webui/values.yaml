@@ -49,6 +49,11 @@ open-webui:
         secretKeyRef:
           name: agentrouter-token-openwebui-system
           key: openwebui-system
+    - name: EXTERNAL_RERANKER_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: agentrouter-token-openwebui-system
+          key: openwebui-system
     - name: AUDIO_STT_OPENAI_API_KEY
       valueFrom:
         secretKeyRef:
