@@ -39,7 +39,7 @@ data:
   ENABLE_CODE_INTERPRETER: "false"
 
   # --- RAG embeddings: use the Agent Router OpenAI-compatible endpoint ---
-  # Allows fetches to private/non-global addresses; retain only when internal URLs are needed.
+  # Internal/private URLs are valid web-fetch targets in this homelab.
   ENABLE_LOCAL_WEB_FETCH: "true"
   RETRIEVAL_SYSTEM_CONTEXT: "true"
   EMBEDDING_ENGINE: "openai"
@@ -63,9 +63,10 @@ data:
   WEB_SEARCH_ENGINE: "searxng"
   SEARXNG_QUERY_URL: {{ $webui.searxngQueryUrl }}
   WEB_LOADER_ENGINE: "playwright"
-  WEB_SEARCH_RESULT_COUNT: "5"
-  WEB_LOADER_CONCURRENT_REQUESTS: "5"
-  WEB_FETCH_MAX_CONTENT_LENGTH: "20000"
+  PLAYWRIGHT_WS_URL: "ws://open-webui-playwright.open-webui.svc.cluster.local:3000/"
+  WEB_SEARCH_RESULT_COUNT: {{ .Values.webFetch.searchResultCount | quote }}
+  WEB_LOADER_CONCURRENT_REQUESTS: {{ .Values.webFetch.loaderConcurrentRequests | quote }}
+  WEB_FETCH_MAX_CONTENT_LENGTH: {{ .Values.webFetch.maxContentLength | quote }}
 
   # OpenAI-compatible STT/TTS use the internal API-key listener.
   AUDIO_STT_ENGINE: "openai"

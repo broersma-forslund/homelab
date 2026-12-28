@@ -114,6 +114,23 @@ open-webui:
   terminals:
     enabled: false
 
+webFetch:
+  searchResultCount: 5
+  loaderConcurrentRequests: 5
+  maxContentLength: 20000
+  playwright:
+    image:
+      repository: mcr.microsoft.com/playwright
+      tag: v1.60.0-noble
+    packageVersion: 1.60.0
+    resources:
+      requests:
+        cpu: 250m
+        memory: 512Mi
+      limits:
+        memory: 2Gi
+    sharedMemorySize: 512Mi
+
 rag:
   baseUrl: https://agentrouter-internal.llmkube.svc.cluster.local/v1
 
