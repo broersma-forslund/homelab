@@ -2,3 +2,5 @@ kind: Namespace
 apiVersion: v1
 metadata:
   name: {{ .Release.Namespace }}
+  annotations:
+    replicator.v1.mittwald.de/allow-push-from: llmkube
