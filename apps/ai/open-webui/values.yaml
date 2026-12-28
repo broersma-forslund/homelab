@@ -1,5 +1,5 @@
 open-webui:
-  replicaCount: 2
+  replicaCount: 1
 
   persistence:
     enabled: true
@@ -44,7 +44,7 @@ open-webui:
         secretKeyRef:
           name: open-webui-secret
           key: WEBUI_SECRET_KEY
-    - name: RAG_OPENAI_API_KEY
+    - name: EMBEDDING_OPENAI_API_KEY
       valueFrom:
         secretKeyRef:
           name: open-webui-agentrouter-rag
