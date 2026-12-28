@@ -23,7 +23,7 @@ data:
 
   # --- Tasks ---
   ENABLE_CONTEXT_COMPACTION: "true"
-  TASK_MODEL_EXTERNAL: "agentrouter.openwebui-tasks"
+  SYSTEM_MODEL_EXTERNAL: "agentrouter.openwebui-tasks"
 
   # --- Memories ---
   ENABLE_MEMORY_BACKGROUND_REVIEW: "true"
@@ -39,25 +39,26 @@ data:
   ENABLE_CODE_INTERPRETER: "false"
 
   # --- RAG embeddings: use the Agent Router OpenAI-compatible endpoint ---
-  ENABLE_RAG_LOCAL_WEB_FETCH: "true"
-  RAG_SYSTEM_CONTEXT: "true"
-  RAG_EMBEDDING_ENGINE: "openai"
-  RAG_OPENAI_API_BASE_URL: {{ .Values.rag.baseUrl | quote }}
-  RAG_EMBEDDING_MODEL: "openwebui-embedding"
-  RAG_EMBEDDING_QUERY_PREFIX: ""
-  RAG_EMBEDDING_CONTENT_PREFIX: ""
-  RAG_EMBEDDING_BATCH_SIZE: "20"
-  RAG_FILE_MAX_SIZE: "100"
-  RAG_FILE_MAX_COUNT: "10"
+  # Allows fetches to private/non-global addresses; retain only when internal URLs are needed.
+  ENABLE_LOCAL_WEB_FETCH: "true"
+  RETRIEVAL_SYSTEM_CONTEXT: "true"
+  EMBEDDING_ENGINE: "openai"
+  EMBEDDING_OPENAI_API_BASE_URL: {{ .Values.rag.baseUrl | quote }}
+  EMBEDDING_MODEL: "openwebui-embedding"
+  EMBEDDING_QUERY_PREFIX: ""
+  EMBEDDING_CONTENT_PREFIX: ""
+  EMBEDDING_BATCH_SIZE: "20"
+  FILE_MAX_SIZE: "100"
+  FILE_MAX_COUNT: "10"
   CHUNK_SIZE: "4000"
   CHUNK_OVERLAP: "600"
   CHUNK_MIN_SIZE_TARGET: "200"
-  ENABLE_RAG_HYBRID_SEARCH: "true"
-  ENABLE_RAG_HYBRID_SEARCH_ENRICHED_TEXTS: "true"
-  RAG_RERANKING_ENGINE: "sentence_transformers"
-  RAG_RERANKING_MODEL: "BAAI/bge-reranker-v2-m3"
-  RAG_TOP_K: "25"
-  RAG_TOP_K_RERANKER: "5"
+  ENABLE_HYBRID_SEARCH: "true"
+  ENABLE_HYBRID_SEARCH_ENRICHED_TEXTS: "true"
+  RERANKING_ENGINE: ""
+  RERANKING_MODEL: "BAAI/bge-reranker-v2-m3"
+  RETRIEVAL_TOP_K: "25"
+  RERANKING_TOP_K: "5"
   ENABLE_WEB_SEARCH: "true"
   WEB_SEARCH_ENGINE: "searxng"
   SEARXNG_QUERY_URL: {{ $webui.searxngQueryUrl }}
@@ -73,8 +74,8 @@ data:
   OFFLINE_MODE: "false"
   ENABLE_VERSION_UPDATE_CHECK: "false"
   HF_HUB_OFFLINE: "0"
-  RAG_EMBEDDING_MODEL_AUTO_UPDATE: "true"
-  RAG_RERANKING_MODEL_AUTO_UPDATE: "true"
+  EMBEDDING_MODEL_AUTO_UPDATE: "true"
+  RERANKING_MODEL_AUTO_UPDATE: "true"
   WHISPER_MODEL_AUTO_UPDATE: "true"
 
   # --- Hardening: auth/session (Authentik SSO is the only login path) ---
@@ -82,7 +83,7 @@ data:
   ENABLE_PASSWORD_AUTH: "true"
   ENABLE_PASSWORD_CHANGE_FORM: "false"
   WEBUI_SESSION_COOKIE_SECURE: "true"
-  WEBUI_SESSION_COOKIE_SAME_SITE: strict
+  WEBUI_SESSION_COOKIE_SAME_SITE: lax
   ENABLE_OAUTH_BACKCHANNEL_LOGOUT: "true"
 
   # --- Hardening: network / fetch ---
