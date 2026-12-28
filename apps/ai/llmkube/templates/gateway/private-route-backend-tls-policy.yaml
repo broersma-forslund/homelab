@@ -7,9 +7,9 @@ spec:
   targetRefs:
     - group: ""
       kind: Service
-      name: agentrouter-agents
+      name: agentrouter-external
   validation:
-    hostname: agentrouter-agents.{{ .Release.Namespace }}.svc.cluster.local
+    hostname: agentrouter-external.{{ .Release.Namespace }}.svc.cluster.local
     caCertificateRefs:
       - group: ""
         kind: ConfigMap

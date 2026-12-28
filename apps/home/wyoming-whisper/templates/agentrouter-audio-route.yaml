@@ -1,0 +1,20 @@
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: agentrouter-whisper-audio
+spec:
+  parentRefs:
+    - name: agentrouter-internal
+      namespace: llmkube
+      sectionName: internal-service-api-key
+      kind: Gateway
+      group: gateway.networking.k8s.io
+  rules:
+    - matches:
+        - headers:
+            - type: Exact
+              name: x-ai-eg-model
+              # Keep in sync with Open WebUI's AUDIO_STT_MODEL.
+              value: small
+      backendRefs:
+        - name: agentrouter-whisper-openai

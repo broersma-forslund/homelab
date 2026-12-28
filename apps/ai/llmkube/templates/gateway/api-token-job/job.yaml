@@ -1,19 +1,4 @@
 {{- if .Values.agentrouter.apiTokens }}
-{{- $names := list }}
-{{- range .Values.agentrouter.apiTokens }}
-{{- if or (not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" .name)) (gt (len .name) 40) }}
-{{- fail "apiTokens names must be DNS labels of at most 40 characters" }}
-{{- end }}
-{{- if has .name $names }}
-{{- fail (printf "duplicate apiTokens name: %s" .name) }}
-{{- end }}
-{{- $names = append $names .name }}
-{{- range default (list "agents") .gateways }}
-{{- if not (has . (list "agents" "embeddings")) }}
-{{- fail "apiTokens gateways must contain only agents or embeddings" }}
-{{- end }}
-{{- end }}
-{{- end }}
 apiVersion: batch/v1
 kind: Job
 metadata:

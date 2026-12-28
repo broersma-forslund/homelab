@@ -5,9 +5,9 @@ metadata:
 spec:
   secretName: {{ .Values.agentrouter.tls.secretName }}
   dnsNames:
-    - agentrouter.{{ .Release.Namespace }}.svc.cluster.local
-    - agentrouter-agents.{{ .Release.Namespace }}.svc.cluster.local
-    - agentrouter-embeddings.{{ .Release.Namespace }}.svc.cluster.local
+    - agentrouter-user.{{ .Release.Namespace }}.svc.cluster.local
+    - agentrouter-external.{{ .Release.Namespace }}.svc.cluster.local
+    - agentrouter-internal.{{ .Release.Namespace }}.svc.cluster.local
   issuerRef:
     name: {{ .Values.agentrouter.tls.issuer }}
     kind: ClusterIssuer

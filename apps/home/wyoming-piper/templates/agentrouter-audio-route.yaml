@@ -1,0 +1,25 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: agentrouter-piper-audio
+spec:
+  parentRefs:
+    - name: agentrouter-internal
+      namespace: llmkube
+      sectionName: internal-service-api-key
+  rules:
+    - matches:
+        - method: POST
+          path:
+            type: Exact
+            value: /v1/audio/speech
+        - method: GET
+          path:
+            type: Exact
+            value: /v1/voices
+      timeouts:
+        request: 600s
+        backendRequest: 600s
+      backendRefs:
+        - name: wyoming-piper
+          port: 8555
