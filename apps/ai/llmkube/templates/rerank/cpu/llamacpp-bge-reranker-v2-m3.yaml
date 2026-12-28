@@ -8,12 +8,12 @@ spec:
   mode: rerank
   parallelSlots: 1
   contextSize: 8192
-  batchSize: 2048
-  uBatchSize: 2048
+  batchSize: 8192
+  uBatchSize: 8192
   resources:
     cpu: "2"
-    memory: 1Gi
-    memoryLimit: 3Gi
+    memory: 2Gi
+    memoryLimit: 4Gi
   extraArgs:
     - --threads
     - "4"

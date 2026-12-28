@@ -34,6 +34,8 @@ open-webui:
       value: /etc/ssl/agentrouter/ca.crt
     - name: SSL_CERT_FILE
       value: /etc/ssl/agentrouter/ca.crt
+    - name: REQUESTS_CA_BUNDLE
+      value: /etc/ssl/agentrouter/ca.crt
     - name: DATABASE_URL
       valueFrom:
         secretKeyRef:
