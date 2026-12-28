@@ -88,11 +88,9 @@ spec:
           periodSeconds: 20
           timeoutSeconds: 3
         readinessProbe:
-          exec:
-            command:
-            - python
-            - -c
-            - "import socket; socket.create_connection(('127.0.0.1', 10200), timeout=2).close()"
+          httpGet:
+            path: /readyz
+            port: openai
           periodSeconds: 10
           timeoutSeconds: 3
           failureThreshold: 3
