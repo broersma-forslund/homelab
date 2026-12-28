@@ -1,0 +1,48 @@
+gpu-operator:
+  nfd:
+    enabled: false
+
+  cdi:
+    nriPluginEnabled: true
+
+  hostPaths:
+    driverInstallDir: /usr/local
+
+  daemonsets:
+    tolerations:
+      - key: node-role.kubernetes.io/gpu
+        operator: Exists
+
+  driver:
+    enabled: false
+
+  toolkit:
+    installDir: /var/lib/nvidia
+
+  devicePlugin:
+    enabled: false
+
+  dcgmExporter:
+    serviceMonitor:
+      enabled: true
+
+  gfd:
+    enabled: false
+
+  migManager:
+    enabled: false
+
+  vgpuDeviceManager:
+    enabled: false
+
+  vfioManager:
+    enabled: false
+
+  sandboxDevicePlugin:
+    enabled: false
+
+  kataSandboxDevicePlugin:
+    enabled: false
+
+  ccManager:
+    enabled: false

@@ -19,10 +19,13 @@ spec:
     repoURL: https://github.com/broersma-forslund/homelab.git
     targetRevision: HEAD
     path: {{ $app.path | default (printf "apps/%s/%s" $group $name) }}
-    {{- if or $app.valueFiles $app.skipSchemaValidation }}
+    {{- if or $app.valueFiles $app.skipSchemaValidation $app.skipCrds }}
     helm:
       {{- if $app.valueFiles }}
       valueFiles: {{ $app.valueFiles | toYaml | nindent 8 }}
+      {{- end }}
+      {{- if $app.skipCrds }}
+      skipCrds: true
       {{- end }}
       {{- if $app.skipSchemaValidation }}
       skipSchemaValidation: true

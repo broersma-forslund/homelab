@@ -1,0 +1,8 @@
+apiVersion: v2
+name: nvidia-gpu-operator
+version: 0.0.0
+
+dependencies:
+  - name: gpu-operator
+    version: v26.7.3
+    repository: https://helm.ngc.nvidia.com/nvidia
