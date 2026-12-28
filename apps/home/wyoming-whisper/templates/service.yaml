@@ -9,6 +9,10 @@ spec:
     port: 10300
     targetPort: 10300
     protocol: TCP
+  - name: openai
+    port: 8555
+    targetPort: openai
+    protocol: TCP
   selector:
     app.kubernetes.io/instance: wyoming-whisper
     app.kubernetes.io/name: wyoming-whisper

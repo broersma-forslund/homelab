@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: agentrouter-audio-ingress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: wyoming-piper
+      app.kubernetes.io/name: wyoming-piper
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: home-assistant
+      ports:
+        - protocol: TCP
+          port: 10200
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: llmkube
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/component: proxy
+              app.kubernetes.io/managed-by: envoy-gateway
+              gateway.envoyproxy.io/owning-gateway-name: agentrouter-agents
+              gateway.envoyproxy.io/owning-gateway-namespace: llmkube
+      ports:
+        - protocol: TCP
+          port: 8555

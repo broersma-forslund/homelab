@@ -9,6 +9,10 @@ spec:
     port: 10200
     targetPort: 10200
     protocol: TCP
+  - name: openai
+    port: 8555
+    targetPort: openai
+    protocol: TCP
   selector:
     app.kubernetes.io/instance: wyoming-piper
     app.kubernetes.io/name: wyoming-piper

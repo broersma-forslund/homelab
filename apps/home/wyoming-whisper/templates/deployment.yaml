@@ -44,6 +44,61 @@ spec:
         volumeMounts:
         - name: config
           mountPath: /config
+      - name: openai-gateway
+        image: '{{ .Values.openaiGateway.image.repository }}:{{ .Values.openaiGateway.image.tag }}'
+        ports:
+        - name: openai
+          containerPort: 8555
+          protocol: TCP
+        env:
+        - name: HOST
+          value: 0.0.0.0
+        - name: PORT
+          value: '8555'
+        - name: STT_HOST
+          value: 127.0.0.1
+        - name: STT_PORT
+          value: '10300'
+        - name: LOG_LEVEL
+          value: WARNING
+        - name: HOME
+          value: /tmp
+        - name: TMPDIR
+          value: /tmp
+        - name: PYTHONDONTWRITEBYTECODE
+          value: "1"
+        resources: {{ .Values.openaiGateway.resources | toYaml | nindent 10 }}
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsNonRoot: true
+          runAsUser: 10001
+          runAsGroup: 10001
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: openai
+          periodSeconds: 5
+          failureThreshold: 12
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: openai
+          periodSeconds: 20
+          timeoutSeconds: 3
+        readinessProbe:
+          exec:
+            command:
+            - python
+            - -c
+            - "import socket; socket.create_connection(('127.0.0.1', 10300), timeout=2).close()"
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
       volumes:
       - name: config
         persistentVolumeClaim:

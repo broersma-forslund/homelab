@@ -9,3 +9,14 @@ voice: en_US-lessac-medium
 
 persistence:
   size: 2Gi
+
+openaiGateway:
+  image:
+    repository: ghcr.io/archmonger/wyoming-openai-gateway
+    tag: "v0.2.1"
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
