@@ -1,5 +1,9 @@
 searxng:
   revisionHistoryLimit: 0
+  secret:
+    create: false
+    existingSecret: searxng-secret
+    existingSecretKey: SEARXNG_SECRET
   config:
     useDefaultSettings: false
     settings:
