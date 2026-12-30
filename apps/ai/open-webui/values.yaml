@@ -129,7 +129,6 @@ webFetch:
     image:
       repository: mcr.microsoft.com/playwright
       tag: v1.60.0-noble
-    packageVersion: 1.60.0
     resources:
       requests:
         cpu: 250m

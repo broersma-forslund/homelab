@@ -36,7 +36,7 @@ spec:
             - npx
           args:
             - -y
-            - playwright@{{ .Values.webFetch.playwright.packageVersion }}
+            - playwright@{{ .Values.webFetch.playwright.image.tag | trimPrefix "v" | trimSuffix "-noble" }}
             - run-server
             - --port
             - "3000"
