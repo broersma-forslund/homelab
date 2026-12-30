@@ -13,7 +13,7 @@ persistence:
 openaiGateway:
   image:
     repository: ghcr.io/archmonger/wyoming-openai-gateway
-    tag: "v0.2.1"
+    tag: "v0.2.2"
   resources:
     requests:
       cpu: 25m
