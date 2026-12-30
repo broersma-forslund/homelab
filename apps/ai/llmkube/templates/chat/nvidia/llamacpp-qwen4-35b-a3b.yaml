@@ -1,10 +1,10 @@
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: InferenceService
 metadata:
-  name: llamacpp-gemma4-26b-a4b
+  name: llamacpp-qwen4-35b-a3b
 spec:
   image: {{ .Values.llamacpp.cuda.image.repository }}:{{ .Values.llamacpp.cuda.image.tag }}
-  modelRef: gemma4-26b-a4b
+  modelRef: qwen4-35b-a3b
   runtime: llamacpp
   mode: chat
   contextSize: 65536
@@ -13,11 +13,11 @@ spec:
   cacheTypeK: q8_0
   cacheTypeV: q8_0
   flashAttention: true
-  moeCPULayers: 19
+  moeCPUOffload: true
   speculativeDecoding:
     type: draft-mtp
-    draftModel: mtp-gemma-4-26B-A4B-it.gguf
-    nDraftMax: 4
+    draftModel: mtp-Qwen4-35B-A3B-Q4_0.gguf
+    nDraftMax: 2
   resources:
     hostMemory: 48Gi
   tolerations:
@@ -29,9 +29,9 @@ spec:
     - "on"
 {{/* Dynamically cache hot MoE layers on GPU */}}
     - --moe-cache-mib
-    - "2000"
-{{/* Run most uncached layers directly from CPU/System Memory */}}
+    - "8192"
+{{/* Keep cache misses on the CPU for the PCIe 4.0 x8 GPU link */}}
     - --moe-cache-cpu-share
-    - "0.85"
+    - "0"
 {{/* Run vision on CPU to free VRAM for the main model */}}
     - --no-mmproj-offload

@@ -46,11 +46,11 @@ models:
   prefetch: false
 
 modelRouter:
-  defaultRoute: gemma4
+  defaultRoute: qwen4
   backends:
-    - name: gemma4
+    - name: qwen4
       inferenceServiceRef:
-        name: llamacpp-gemma4-26b-a4b
+        name: llamacpp-qwen4-35b-a3b
     - name: openwebui-tasks
       inferenceServiceRef:
         name: llamacpp-qwen3-0.6b
@@ -64,7 +64,7 @@ llamacpp:
   cuda:
     image:
       repository: ghcr.io/ggml-org/llama.cpp
-      tag: server-cuda13@sha256:241fb2f73d7ea8d112bd337a42bdd467cd8ef5be0102177dff1da4d6eb4a2c12
+      tag: server-cuda13-b13810@sha256:57fe0efec502cf17fe49e4ea36bf3db6465be71f785e0e1c118c6f8d0077992d
   intel:
     image:
       repository: ghcr.io/ggml-org/llama.cpp

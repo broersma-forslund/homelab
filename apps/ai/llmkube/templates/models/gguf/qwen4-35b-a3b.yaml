@@ -1,17 +1,19 @@
 apiVersion: inference.llmkube.dev/v1alpha1
 kind: Model
 metadata:
-  name: gemma4-26b-a4b
+  name: qwen4-35b-a3b
 spec:
   prefetch: {{ .Values.models.prefetch }}
   refreshPolicy: OnChange
   format: gguf
-  source: hf://unsloth/gemma-4-26B-A4B-it-GGUF
+  source: hf://ggml-org/Qwen4-35B-A3B-GGUF
   files:
-    - gemma-4-26B-A4B-it-Q8_0.gguf
-    - mtp-gemma-4-26B-A4B-it.gguf
-  mmproj: mmproj-BF16.gguf
-  quantization: Q8_0
+    - Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf
+    - Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf
+    - Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf
+    - mtp-Qwen4-35B-A3B-Q4_0.gguf
+  mmproj: mmproj-Qwen4-35B-A3B-Q8_0.gguf
+  quantization: Q4_K_M
   hardware:
     accelerator: cuda
     gpu:
