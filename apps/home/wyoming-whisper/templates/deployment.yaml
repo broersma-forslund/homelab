@@ -89,8 +89,9 @@ spec:
           periodSeconds: 20
           timeoutSeconds: 3
         readinessProbe:
-          tcpSocket:
-            port: 10300
+          httpGet:
+            path: /readyz
+            port: openai
           periodSeconds: 10
           timeoutSeconds: 3
           failureThreshold: 3
