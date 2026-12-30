@@ -43,6 +43,15 @@
       "pinDigests": true
     },
     {
+      "description": "Track versioned llama.cpp builds without changing backend variants",
+      "matchManagers": ["helm-values"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/ggml-org/llama.cpp"],
+      "matchCurrentValue": "/^server-(cuda13|intel)-b\\d+$/",
+      "versioning": "regex:^server-(?<compatibility>cuda13|intel)-b(?<patch>\\d+)$",
+      "pinDigests": true
+    },
+    {
       "description": "Group Rook OCI chart updates across application directories",
       "matchManagers": ["helmv3"],
       "matchDatasources": ["docker"],
