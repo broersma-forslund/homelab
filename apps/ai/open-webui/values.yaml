@@ -128,7 +128,8 @@ webFetch:
   playwright:
     image:
       repository: mcr.microsoft.com/playwright
-      tag: v1.66.1-noble
+      # Keep in sync with the Playwright client bundled in Open WebUI.
+      tag: v1.60.0-noble
     resources:
       requests:
         cpu: 250m

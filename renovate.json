@@ -43,6 +43,26 @@
       "pinDigests": true
     },
     {
+      "description": "Require compatibility review for Playwright browser server updates",
+      "matchManagers": ["helm-values"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["mcr.microsoft.com/playwright"],
+      "automerge": false,
+      "prBodyNotes": [
+        "> ⚠️ **Open WebUI / Playwright compatibility:** the Playwright server must match the Python Playwright client bundled with the deployed Open WebUI image. Verify the client version and update the browser image and server package in lockstep before merging."
+      ]
+    },
+    {
+      "description": "Require Playwright compatibility review for Open WebUI chart updates",
+      "matchManagers": ["helmv3"],
+      "matchDatasources": ["helm"],
+      "matchPackageNames": ["open-webui"],
+      "automerge": false,
+      "prBodyNotes": [
+        "> ⚠️ **Open WebUI / Playwright compatibility:** this chart may update the bundled Python Playwright client. Verify its version matches the Playwright browser sidecar before merging."
+      ]
+    },
+    {
       "description": "Track versioned llama.cpp builds without changing backend variants",
       "matchManagers": ["helm-values"],
       "matchDatasources": ["docker"],
