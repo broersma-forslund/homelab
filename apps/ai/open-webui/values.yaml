@@ -25,7 +25,7 @@ open-webui:
       auth_type: system_oauth
       prefix_id: agentrouter
       model_ids:
-        - gemma4
+        - qwen4
         - openwebui-tasks
   searxngQueryUrl: http://searxng.searxng.svc.cluster.local:8080/search?q=<query>
 
