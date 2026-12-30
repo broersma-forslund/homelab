@@ -16,3 +16,5 @@ spec:
           name: floris-s3-credentials
   schedule:
     cron: "0 3 * * *"
+  sync:
+    parallel: 8
