@@ -24,14 +24,19 @@ spec:
     - key: node-role.kubernetes.io/gpu
       operator: Exists
   extraArgs:
+    - --load-mode
+    - none
     - --kv-unified
     - --reasoning
     - "on"
 {{/* Dynamically cache hot MoE layers on GPU */}}
     - --moe-cache-mib
-    - "8192"
-{{/* Keep cache misses on the CPU for the PCIe 4.0 x8 GPU link */}}
+    - "10240"
+{{/* Upload cache misses rather than computing them on CPU */}}
     - --moe-cache-cpu-share
     - "0"
 {{/* Run vision on CPU to free VRAM for the main model */}}
     - --no-mmproj-offload
+{{/* Keep Qwen4 grounding images at the recommended minimum resolution */}}
+    - --image-min-tokens
+    - "1024"
