@@ -37,7 +37,7 @@
     },
     "ghcr.io/devcontainer-community/devcontainer-features/ripgrep:1.0.3": {
       // renovate: datasource=github-releases depName=BurntSushi/ripgrep versioning=semver
-      "version": "15.2.0"
+      "version": "16.0.0"
     }
   },
 
