@@ -1,19 +1,22 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "provider": {
-    "agentrouter": {
+    "njord": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "AgentRouter",
+      "name": "Njord",
       "options": {
         "baseURL": "https://inference.mobrockers.com/v1",
         "apiKey": "{env:AGENTROUTER_KEY}"
       },
       "models": {
-        "qwen4": { "name": "qwen4" }
+        "qwen4": {
+          "name": "qwen4",
+          "limit": { "context": 65536, "input": 57344, "output": 8192 }
+        }
       }
     }
   },
-  "model": "agentrouter/qwen4",
+  "model": "njord/qwen4",
   "permissions": [
     { "action": "read", "resource": "*.env", "effect": "deny" },
     { "action": "edit", "resource": "*talos/rendered/*", "effect": "deny" },

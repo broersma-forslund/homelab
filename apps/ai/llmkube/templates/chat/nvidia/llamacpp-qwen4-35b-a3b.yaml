@@ -7,7 +7,7 @@ spec:
   modelRef: qwen4-35b-a3b
   runtime: llamacpp
   mode: chat
-  contextSize: 65536
+  contextSize: 98304
   jinja: true
   parallelSlots: 1
   cacheTypeK: q8_0
