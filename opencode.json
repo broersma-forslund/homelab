@@ -13,5 +13,17 @@
       }
     }
   },
-  "model": "agentrouter/qwen4"
+  "model": "agentrouter/qwen4",
+  "permissions": [
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "edit", "resource": "*talos/rendered/*", "effect": "deny" },
+    { "action": "shell", "resource": "talosctl apply-config *", "effect": "deny" },
+    { "action": "shell", "resource": "talosctl upgrade *", "effect": "deny" },
+    { "action": "shell", "resource": "kubectl apply *", "effect": "deny" },
+    { "action": "shell", "resource": "kubectl delete *", "effect": "deny" },
+    { "action": "shell", "resource": "kubectl replace *", "effect": "deny" },
+    { "action": "shell", "resource": "helm install *", "effect": "deny" },
+    { "action": "shell", "resource": "helm upgrade *", "effect": "deny" },
+    { "action": "shell", "resource": "helm uninstall *", "effect": "deny" }
+  ]
 }

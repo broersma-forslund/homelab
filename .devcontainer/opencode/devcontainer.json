@@ -41,6 +41,9 @@
     }
   },
 
+  // Idempotent: ensures the RTK plugin exists on the persisted config volume.
+  "postStartCommand": "rtk init -g --opencode",
+
   "customizations": {
     "vscode": {
       "settings": {

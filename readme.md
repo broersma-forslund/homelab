@@ -20,7 +20,7 @@ The node-specific Talos configurations are the authoritative source for node lab
 
 ## Agent-safe workflow
 
-Agents may prepare and validate repository changes, but must not apply Kubernetes or Talos changes, upgrade Talos, sync Argo CD, or use live-cluster credentials. Use `AGENTS.md` and the path-specific instructions under `.github/instructions/` for the complete workflow.
+Agents may prepare and validate repository changes, but must not apply Kubernetes or Talos changes, upgrade Talos, sync Argo CD, or use live-cluster credentials. Use `AGENTS.md` (root, plus the nested `talos/AGENTS.md`) for the complete workflow.
 
 Agents must never receive credentials or run `kubeseal`. They may prepare `SealedSecret` structure, placeholders, and handoff notes. A human operator must enter credentials and perform the final sealing outside the devcontainer. `talos/devsecrets.yaml` is synthetic development material only.
 
