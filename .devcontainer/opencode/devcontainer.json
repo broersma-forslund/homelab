@@ -1,0 +1,53 @@
+{
+  "name": "opencode",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu24.04@sha256:88171bb581e19bbb45db77a16a3a5475e2f9ddce025b044c2e5a69a6a1e24fa1",
+  "remoteUser": "root", // Rootless Docker maps container UID 0 to the host UID owning workspace files.
+  "updateRemoteUserUID": false,
+
+  "runArgs": [
+    "--env-file=${localWorkspaceFolder}/.devcontainer/opencode/.env"
+  ],
+
+  "mounts": [
+    // Persist OpenCode configuration; API credentials are supplied at runtime.
+    "source=opencode-config,target=/root/.config/opencode,type=volume"
+  ],
+
+  "features": {
+    "ghcr.io/jsburckhardt/devcontainer-features/opencode:1.1.1": {
+      // renovate: datasource=github-releases depName=anomalyco/opencode versioning=semver
+      "version": "2.7.0"
+    },
+    "ghcr.io/devcontainers/features/powershell:2.0.4": {},
+    "ghcr.io/postfinance/devcontainer-features/kubectl:1.1.1": {
+      // renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet versioning=semver
+      "version": "1.38.0",
+      // renovate: datasource=github-releases depName=helm/helm versioning=semver
+      "helmVersion": "4.3.1",
+      "kubectxVersion": "none",
+      "kubensVersion": "none"
+    },
+    "ghcr.io/devcontainers-extra/features/talosctl:1.0.1": {
+      // renovate: datasource=github-releases depName=siderolabs/talos versioning=semver
+      "version": "v1.14.0"
+    },
+    "ghcr.io/jsburckhardt/devcontainer-features/rtk:1.0.0": {
+      // renovate: datasource=github-releases depName=rtk-ai/rtk versioning=semver
+      "version": "v0.45.0"
+    },
+    "ghcr.io/devcontainer-community/devcontainer-features/ripgrep:1.0.3": {
+      // renovate: datasource=github-releases depName=BurntSushi/ripgrep versioning=semver
+      "version": "15.2.0"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "search.followSymlinks": false,
+        "files.watcherExclude": { "**/node_modules/**": true, "**/.git/**": true },
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

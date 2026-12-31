@@ -20,12 +20,45 @@
       "/(^|/).*?-?values\\.ya?ml$/"
     ]
   },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)devcontainer\\.json$/"
+      ],
+      "matchStrings": [
+        "//\\s*renovate:\\s*datasource=(?<datasource>github-releases)\\s+depName=(?<depName>\\S+)(?:\\s+versioning=(?<versioning>\\S+))?\\s*\\r?\\n\\s*\"[^\"]+\"\\s*:\\s*\"(?<currentValue>[^\"]+)\""
+      ]
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)devcontainer\\.json$/"
+      ],
+      "matchStrings": [
+        "//\\s*renovate:\\s*datasource=(?<datasource>docker)\\s+depName=(?<depName>\\S+)(?:\\s+versioning=(?<versioning>\\S+))?\\s*\\r?\\n\\s*\"[^\"]+\"\\s*:\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "extractVersionTemplate": "^v(?<version>.*)$"
+    }
+  ],
   "packageRules": [
     {
       "matchUpdateTypes": [
         "patch"
       ],
       "automerge": true
+    },
+    {
+      "description": "Pin digests for devcontainer base images",
+      "matchManagers": ["devcontainer"],
+      "matchDepTypes": ["image"],
+      "pinDigests": true
+    },
+    {
+      "description": "Keep devcontainer kubectl aligned with Talos kubelet",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/siderolabs/kubelet"],
+      "groupName": "Talos Kubernetes version"
     },
     {
       "description": "Pin digests for home-operations container images",

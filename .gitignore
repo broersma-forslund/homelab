@@ -2,6 +2,9 @@ talos/rendered
 secrets.yaml
 talosconfig
 
+# Local OpenCode devcontainer credentials
+/.devcontainer/opencode/.env
+
 # Helm
 **/charts/*.tgz
 **/Chart.lock
