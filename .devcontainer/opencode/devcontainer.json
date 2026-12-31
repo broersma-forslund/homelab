@@ -33,7 +33,7 @@
     },
     "ghcr.io/jsburckhardt/devcontainer-features/rtk:1.0.0": {
       // renovate: datasource=github-releases depName=rtk-ai/rtk versioning=semver
-      "version": "v0.45.0"
+      "version": "v0.52.0"
     },
     "ghcr.io/devcontainer-community/devcontainer-features/ripgrep:1.0.3": {
       // renovate: datasource=github-releases depName=BurntSushi/ripgrep versioning=semver
