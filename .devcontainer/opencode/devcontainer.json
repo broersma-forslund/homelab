@@ -29,7 +29,7 @@
     },
     "ghcr.io/devcontainers-extra/features/talosctl:1.0.1": {
       // renovate: datasource=github-releases depName=siderolabs/talos versioning=semver
-      "version": "v1.14.0"
+      "version": "v1.14.9"
     },
     "ghcr.io/jsburckhardt/devcontainer-features/rtk:1.0.0": {
       // renovate: datasource=github-releases depName=rtk-ai/rtk versioning=semver
