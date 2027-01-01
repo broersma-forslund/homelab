@@ -4,13 +4,11 @@
   "remoteUser": "root", // Rootless Docker maps container UID 0 to the host UID owning workspace files.
   "updateRemoteUserUID": false,
 
-  "runArgs": [
-    "--env-file=${localWorkspaceFolder}/.devcontainer/opencode/.env"
-  ],
-
   "mounts": [
-    // Persist OpenCode configuration; API credentials are supplied at runtime.
-    "source=opencode-config,target=/root/.config/opencode,type=volume"
+    // Generic OpenCode config (provider, global AGENTS.md, rtk plugin), bind-mounted from the host.
+    "source=${localEnv:AGENT_ENV_HOME}/opencode,target=/root/.config/opencode,type=bind",
+    // Named volume persists OpenCode's SQLite database (auth credentials) across containers and repos.
+    "source=opencode-data,target=/root/.local/share/opencode,type=volume"
   ],
 
   "features": {
