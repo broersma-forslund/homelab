@@ -39,7 +39,7 @@ home-assistant:
       name: svc-cluster-local-bundle
   additionalInitContainers:
   - name: mqtts-proxy
-    image: cgr.dev/chainguard/stunnel:latest@sha256:f8eb17bf7b3566805bf2ce4d7806b4565ed07ac8ca0f43a3e845ef619586a780
+    image: cgr.dev/chainguard/stunnel:latest@sha256:0dbcb7ddea8fdd6b3231e4eb54865532c1bc07b671c9f4b2c3f5e25d89c6f0dc
     restartPolicy: Always
     command: ["stunnel", "/etc/conf/stunnel.conf"]
     volumeMounts:
