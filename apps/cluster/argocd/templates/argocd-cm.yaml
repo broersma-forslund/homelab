@@ -201,3 +201,110 @@ data:
     end
 
     return hs
+
+  resource.customizations.health.kopiur.home-operations.com_SnapshotSchedule: |
+    hs = {}
+    obj = obj or {}
+    spec = obj.spec or {}
+    schedule = spec.schedule or {}
+    status = obj.status or {}
+    lastRun = status.lastCompletedRun or {}
+    generation = (obj.metadata or {}).generation or 0
+    observed = status.observedGeneration or 0
+
+    if schedule.suspend == true then
+      hs.status = "Suspended"
+      hs.message = "Snapshot schedule is suspended; no new firings will run."
+    elseif observed < generation then
+      hs.status = "Progressing"
+      hs.message = "Waiting for Kopiur to observe the latest schedule specification."
+    elseif status.lastCompletedRun == nil then
+      hs.status = "Progressing"
+      hs.message = "No completed run yet."
+    elseif lastRun.verdict == "Failed" then
+      hs.status = "Degraded"
+      hs.message = string.format(
+        "Last run failed at %s: %d of %d snapshots failed%s",
+        tostring(lastRun.at),
+        lastRun.failed or 0,
+        (lastRun.failed or 0) + (lastRun.succeeded or 0),
+        ((lastRun.failedSnapshots or {})[1] ~= nil) and (": " .. table.concat(lastRun.failedSnapshots, ", ")) or ""
+      )
+    else
+      hs.status = "Healthy"
+      hs.message = "Last run succeeded at " .. tostring(lastRun.completedAt)
+    end
+
+    return hs
+
+  resource.customizations.health.kopiur.home-operations.com_Snapshot: |
+    hs = {}
+    status = obj.status or {}
+    phase = status.phase or ""
+    failure = status.failure or {}
+
+    if phase == "Succeeded" or phase == "Unchanged" or phase == "Discovered" then
+      hs.status = "Healthy"
+      hs.message = "Snapshot " .. phase
+    elseif phase == "Failed" then
+      hs.status = "Degraded"
+      hs.message = failure.message ~= nil and failure.message or "Snapshot run failed"
+    elseif phase == "Pending" or phase == "Running" or phase == "Deleting" then
+      hs.status = "Progressing"
+      hs.message = "Snapshot is " .. phase
+    else
+      hs.status = "Unknown"
+      hs.message = "Unknown Snapshot phase: " .. phase
+    end
+
+    return hs
+
+  resource.customizations.health.kopiur.home-operations.com_Repository: |
+    hs = {}
+    obj = obj or {}
+    status = obj.status or {}
+    phase = status.phase or ""
+
+    if obj.spec and obj.spec.suspend == true then
+      hs.status = "Suspended"
+      hs.message = "Repository is suspended; no new work will run against it."
+    elseif phase == "Ready" then
+      hs.status = "Healthy"
+      hs.message = "Repository is Ready"
+    elseif phase == "Degraded" or phase == "Failed" then
+      hs.status = "Degraded"
+      hs.message = "Repository is " .. phase
+    elseif phase == "Pending" or phase == "Initializing" or phase == "" then
+      hs.status = "Progressing"
+      hs.message = phase ~= "" and ("Repository is " .. phase) or "Waiting for Kopiur to report a repository phase."
+    else
+      hs.status = "Unknown"
+      hs.message = "Unknown Repository phase: " .. phase
+    end
+
+    return hs
+
+  resource.customizations.health.kopiur.home-operations.com_ClusterRepository: |
+    hs = {}
+    obj = obj or {}
+    status = obj.status or {}
+    phase = status.phase or ""
+
+    if obj.spec and obj.spec.suspend == true then
+      hs.status = "Suspended"
+      hs.message = "ClusterRepository is suspended; no new work will run against it."
+    elseif phase == "Ready" then
+      hs.status = "Healthy"
+      hs.message = "ClusterRepository is Ready"
+    elseif phase == "Degraded" or phase == "Failed" then
+      hs.status = "Degraded"
+      hs.message = "ClusterRepository is " .. phase
+    elseif phase == "Pending" or phase == "Initializing" or phase == "" then
+      hs.status = "Progressing"
+      hs.message = phase ~= "" and ("ClusterRepository is " .. phase) or "Waiting for Kopiur to report a ClusterRepository phase."
+    else
+      hs.status = "Unknown"
+      hs.message = "Unknown ClusterRepository phase: " .. phase
+    end
+
+    return hs
