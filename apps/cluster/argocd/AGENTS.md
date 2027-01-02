@@ -1,7 +1,9 @@
 # Argo CD Chart Conventions
 
 This chart deploys Argo CD via the upstream `argo-cd` dependency and carries
-homelab-specific configuration in local templates.
+homelab-specific configuration in local templates. File-based configuration
+loading (chart-root data directories globbed into ConfigMaps, filename-derived
+keys) follows the repository root `AGENTS.md`.
 
 ## Lua Health Checks (`health-checks/`)
 
@@ -23,14 +25,6 @@ the `argocd-cm` ConfigMap by the glob loop in `templates/argocd-cm.yaml`.
 - Editors may flag `obj`/`hs` as undefined globals; that is expected. Each
   file documents the contract in its header comment — keep those headers when
   editing.
-- The directory sits at the chart root (like `dashboards/`) because Helm's
-  `.Files` API cannot read from `templates/`.
-
-## Other Local Configuration
-
-- `dashboards/` — Grafana dashboard JSONs, globbed into per-dashboard
-  ConfigMaps by `templates/grafana-dashboards-cm.yaml`; filename is the
-  dashboard name.
 - Non-Lua customizations (jqPath expressions in `ignoreResourceUpdates.*`,
   `resource.exclusions`) stay inline in `templates/argocd-cm.yaml`; only Lua
   health checks are split into files.
