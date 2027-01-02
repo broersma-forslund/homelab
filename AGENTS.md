@@ -59,6 +59,21 @@ When given a GitHub link, fetch content efficiently without a browser:
 - Namespace is supplied by Argo CD and Helm. Do not add `metadata.namespace` to namespaced resources in application templates unless a resource explicitly targets another namespace.
 - Keep templates small and organized by purpose, with one Kubernetes resource type per file. Use subdirectories when they make ownership or purpose clear, and use filenames that describe the resource and its purpose or implementation.
 
+## File-Based Chart Configuration
+
+Many charts keep non-template data in chart-root directories that are loaded into ConfigMaps at render time:
+
+- `dashboards/` - Grafana dashboard JSON, globbed per dashboard by `templates/grafana-dashboards-cm.yaml` (filename is the dashboard name).
+- `configuration/` - application configuration loaded via `.Files.Glob ... .AsConfig` (home-assistant, nextcloud).
+- Chart-specific directories follow the same pattern, e.g. `apps/cluster/argocd/health-checks/` for Argo CD Lua health checks.
+
+Conventions:
+
+- Data directories live at the chart root, next to `templates/`, because Helm's `.Files` API cannot read from `templates/`.
+- Load them with `.Files.Glob` (or `.Files.AsConfig` for whole-directory dumps) in a template, and derive ConfigMap keys/names from filenames (e.g. with `regexReplaceAll`) so filenames are self-documenting.
+- Prefer adding data files over editing templates when extending this kind of configuration.
+- `.Files.Glob` yields `[]uint8` content; use `toString` (or `.AsConfig`) before piping through string functions like `indent`.
+
 ## Secrets
 
 - Never request, inspect, copy, log, or invent real credentials.
