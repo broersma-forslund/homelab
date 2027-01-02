@@ -64,11 +64,11 @@ llamacpp:
   cuda:
     image:
       repository: ghcr.io/ggml-org/llama.cpp
-      tag: server-cuda13-b13849@sha256:a0af7490fc4a94c1187c3891fa52eb6ef38cdf89dcf27ffe7e0b7c53b5ac4bee
+      tag: server-cuda13-b13880@sha256:6c9b54f683f8204bf49e5a31020da8f3bec6abe7539cbba6ed0202c196d27b46
   intel:
     image:
       repository: ghcr.io/ggml-org/llama.cpp
-      tag: server-intel-b13849@sha256:9821d551997a988e6265b9f6d3cb7f5ca330fe6eb48808b9787fe19d78ae13ff
+      tag: server-intel-b13880@sha256:8052b3ed6b371ce0f89317b07d23e19c5c9e20399f78cc5bf0aa4359f70262d1
 
 agentrouter:
   tls:
